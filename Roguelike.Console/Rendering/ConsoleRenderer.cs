@@ -7,6 +7,7 @@ using Roguelike.Core.Game.Characters.NPCs;
 using Roguelike.Core.Game.Characters.NPCs.Allies;
 using Roguelike.Core.Game.Collectables;
 using Roguelike.Core.Game.GameLoop;
+using Roguelike.Core.Game.Quests;
 using Roguelike.Core.Properties.i18n;
 using System.Runtime.CompilerServices;
 using System.Text;
@@ -44,16 +45,21 @@ public sealed class ConsoleRenderer : IRenderer
         var enemyAt = new Dictionary<int, Enemy>(capacity: view.Enemies.Count);
         var mercAt = new Dictionary<int, Mercenary>(capacity: view.Mercenaries.Count);
 
+        var pointAt = new Dictionary<int, QuestPoint>(capacity: view.QuestPoints.Count);
+        var corpseAt = new Dictionary<int, Corpse>(capacity: view.Corpses.Count);
+
+        foreach (var point in view.QuestPoints) pointAt[Key(point.X, point.Y)] = point;
+        foreach (var corpse in view.Corpses) corpseAt[Key(corpse.X, corpse.Y)] = corpse;
         foreach (var npc in view.Npcs) npcAt[Key(npc.X, npc.Y)] = npc;
         foreach (var treasure in view.Treasures) treasAt[Key(treasure.X, treasure.Y)] = treasure;
         foreach (var enemy in view.Enemies) enemyAt[Key(enemy.X, enemy.Y)] = enemy;
         foreach (var mercenary in view.Mercenaries) mercAt[Key(mercenary.X, mercenary.Y)] = mercenary;
 
         // 2) Fog of war bounds (square vision)
-        int left = player.X - player.Vision;
-        int right = player.X + player.Vision;
-        int top = player.Y - player.Vision;
-        int bottom = player.Y + player.Vision;
+        int left = player.X - player.EffectiveVision;
+        int right = player.X + player.EffectiveVision;
+        int top = player.Y - player.EffectiveVision;
+        int bottom = player.Y + player.EffectiveVision;
 
         // 3) Prepare to emit fewer console calls (perf)
         Console.SetCursorPosition(0, 0); // cheaper than Clear() per frame
@@ -66,7 +72,7 @@ public sealed class ConsoleRenderer : IRenderer
         Console.BackgroundColor = palette.BackgroundColor;
 
         // Ensure that the buffer is tall enough to hold the grid + HUD + messages
-        const int HUD_LINES = 14;
+        const int HUD_LINES = 18;
         EnsureBufferHeight(height + HUD_LINES);
 
         // Render the grid
@@ -155,6 +161,23 @@ public sealed class ConsoleRenderer : IRenderer
                     x++; continue;
                 }
 
+                // Quest tiles
+                if (pointAt.TryGetValue(Key(x, y), out var questPoint))
+                {
+                    EnsureColorAndFlush(ref currentFg, palette.TreasureColor, segment);
+                    segment.Append(ConsoleRendererCharacter.GetQuestPointCharacter(questPoint.Kind));
+                    x++; continue;
+                }
+
+                // Corpses
+                if (corpseAt.TryGetValue(Key(x, y), out var body))
+                {
+                    bool rotten = body.IsRotten(player.Steps);
+                    EnsureColorAndFlush(ref currentFg, rotten ? ConsoleColor.DarkGreen : palette.EnemyColor, segment);
+                    segment.Append(rotten ? ConsoleRendererCharacter.RottenCorpse : ConsoleRendererCharacter.FreshCorpse);
+                    x++; continue;
+                }
+
                 // Empty
                 segment.Append(' ');
                 x++;
@@ -174,7 +197,7 @@ public sealed class ConsoleRenderer : IRenderer
 
         // IMPORTANT: clear the HUD area before writing into it
         int hudTop = height;
-        ClearLines(hudTop, 12, defaultBg); // 12 lines for HUD + messages
+        ClearLines(hudTop, 16, defaultBg); // 16 lines for HUD + messages
 
         Console.SetCursorPosition(0, hudTop);
 
@@ -208,6 +231,11 @@ public sealed class ConsoleRenderer : IRenderer
 
         // HUD
         PlayerRenderer.RendererPlayerFullInfo(player);
+
+        // Quest objectives
+        Console.ForegroundColor = ConsoleColor.Yellow;
+        foreach (var objective in view.Objectives) Console.WriteLine(objective);
+        Console.ResetColor();
 
         // Endgame + tutorial
         if (view.IsGameEnded)
@@ -302,13 +330,13 @@ public sealed class ConsoleRenderer : IRenderer
 
         Console.Clear();
         Console.ForegroundColor = ConsoleColor.Yellow;
-        Console.WriteLine("Leaderboard - Top 10");
+        Console.WriteLine(Messages.Get("LeaderboardTitle"));
         Console.ResetColor();
         Console.WriteLine();
 
         if (scoresToRender.Count == 0)
         {
-            Console.WriteLine("No score yet.");
+            Console.WriteLine(Messages.Get("NoScoreYet"));
             return;
         }
 
@@ -316,8 +344,8 @@ public sealed class ConsoleRenderer : IRenderer
         {
             var score = scoresToRender[i];
             var date = score.DateUtc.ToLocalTime().ToString("yyyy-MM-dd");
-            var line = $"{i + 1,2}. {score.Steps,5} steps | {date} | " +
-                $"atk {score.Attack} / def {score.Defense} / spd {score.Speed} / lvl {score.Level}";
+            var line = $"{i + 1,2}. " + Messages.Format("LeaderboardLine",
+                $"{score.Steps,5}", date, score.Attack, score.Defense, score.Speed, score.Level);
 
             if (highlightedIndex.HasValue && highlightedIndex.Value == i)
             {

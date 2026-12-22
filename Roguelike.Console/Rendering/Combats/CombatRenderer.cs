@@ -32,11 +32,11 @@ public sealed class ConsoleCombatRenderer : ICombatRenderer
         string enemyTitle = $"{enemy.Name} ({Messages.Lvl} {enemy.Level})";
         Console.WriteLine($"{playerTitle.PadRight(colWidthTitle)}{enemyTitle.PadLeft(colWidthTitle)}");
         Console.WriteLine();
-        Console.WriteLine($"HP: {playerHP}".PadRight(colWidth) + $"HP: {enemyHP}".PadLeft(colWidth));
+        Console.WriteLine($"{Messages.HP}: {playerHP}".PadRight(colWidth) + $"{Messages.HP}: {enemyHP}".PadLeft(colWidth));
 
-        PrintStat(Messages.Strength, player.Strength, enemy.Strength, colWidth);
-        PrintStat(Messages.Armor, player.Armor, enemy.Armor, colWidth);
-        PrintStat(Messages.Speed, player.Speed, enemy.Speed, colWidth);
+        PrintStat(Messages.Strength, player.EffectiveStrength, enemy.Strength, colWidth);
+        PrintStat(Messages.Armor, player.EffectiveArmor, enemy.Armor, colWidth);
+        PrintStat(Messages.Speed, player.EffectiveSpeed, enemy.Speed, colWidth);
 
         Console.WriteLine();
         foreach (var line in logLines)

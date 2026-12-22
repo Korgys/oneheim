@@ -121,19 +121,19 @@
     <value>Un boss arrive</value>
   </data>
   <data name="Acolyte" xml:space="preserve">
-    <value>Acolyte Dévoreur de chair</value>
+    <value>Acolyte dévoreur de chair</value>
   </data>
   <data name="AlphaWolf" xml:space="preserve">
     <value>Loup alpha</value>
   </data>
   <data name="AlreadyFullHealth" xml:space="preserve">
-    <value>Vous êtes déjà soigné au maximum de votre vie.</value>
+    <value>Vous avez déjà toute votre vie.</value>
   </data>
   <data name="And" xml:space="preserve">
     <value>et</value>
   </data>
   <data name="AndTakeThornsDamage" xml:space="preserve">
-    <value>et prends {0} de dégâts d'épines</value>
+    <value>{0} dégâts d'épines subis</value>
   </data>
   <data name="ANewDayDawns" xml:space="preserve">
     <value>Un nouveau jour se lève</value>
@@ -145,22 +145,22 @@
     <value>Arbalète de la vallée des rois</value>
   </data>
   <data name="ArbalestOfTheKingsValleyDescription" xml:space="preserve">
-    <value>Réduit l'armure des hors-la-loi de {0}%</value>
+    <value>Réduit l'armure des hors-la-loi de {0} %</value>
   </data>
   <data name="AreWeSafeHere" xml:space="preserve">
     <value>Sommes-nous en sécurité ici ?</value>
   </data>
   <data name="ArminAreYouSerious" xml:space="preserve">
-    <value>Tu es sérieux ? Alors que je viens juste de te l'expliquer ? Tu écoutes à moitié ? Es-tu de ces gens qui tapotent leur doigt pour aller plus vite dans les discussions ? Tu sais quoi ? Vas-y si tu es si malin, [blue]la nuit t'attend[/] ...</value>
+    <value>Tu es sérieux ? Alors que je viens juste de te l'expliquer ? Tu écoutes à moitié ? Es-tu de ces gens qui tapotent du doigt pour aller plus vite dans les discussions ? Tu sais quoi ? Vas-y si tu es si malin, [blue]la nuit t'attend[/]...</value>
   </data>
   <data name="ArminFirstMeeting" xml:space="preserve">
     <value>Salutations, voyageur. Bienvenue à [Gold]Oneheim[/]… ou ce qu'il en reste. Ce village n'est plus qu'un amas de ruines. J'y ai établi un campement et dressé [Green]des palissades[/] pour me protéger de [Red]la nuit[/]. Attention, car au-delà de ces murs, [Red]le danger[/] guette à chaque pas.</value>
   </data>
   <data name="ArminHealPitch" xml:space="preserve">
-    <value>Je peux vous [green]soigner[/] contre quelques piastres. Contre [gold]{0} d'or[/], vous regagnerez jusqu'à [green]+{1} de vie[/].</value>
+    <value>Je peux te [green]soigner[/] contre quelques pièces. Pour [gold]{0} pièces d'or[/], tu regagneras jusqu'à [green]{1} PV[/].</value>
   </data>
   <data name="ArminHealPitchPlayerFullLife" xml:space="preserve">
-    <value>Je peux vous [green]soigner[/] contre de [gold]l'or[/] si jamais vous vous blessez dans votre aventure.</value>
+    <value>Je peux te [green]soigner[/] contre de [gold]l'or[/] si jamais tu te blesses dans ton aventure.</value>
   </data>
   <data name="ArminJustTalking1" xml:space="preserve">
     <value>Fais attention à toi dehors, la nuit tombe vite, elle est longue et il est difficile d'y voir le danger. Reste près du camp, sauf si tu ne tiens pas à ta vie.</value>
@@ -169,19 +169,19 @@
     <value>Si jamais tu dois combattre, écoute attentivement. Si tu as plus de force que ton adversaire, tu auras une chance de lui infliger des dégâts critiques et de lui casser son armure. Si tu as plus de vitesse, tu auras une chance d'esquiver ses attaques. Si tu n'as pas assez de vie ou d'armure, tu mourras.</value>
   </data>
   <data name="ArminMeeting" xml:space="preserve">
-    <value>Déjà de retour ? L’extérieur du camp paraît bien rude en ce jour. Que puis-je faire pour toi, ami ?</value>
+    <value>Déjà de retour ? L'extérieur du camp paraît bien rude en ce jour. Que puis-je faire pour toi, ami ?</value>
   </data>
   <data name="ArminMeetingBaseCampUnderAttack" xml:space="preserve">
     <value>Aux armes ! Les ombres ont franchi nos palissades ! Tenez bon, nous ne céderons point !</value>
   </data>
   <data name="ArminMeetingFirstBossComing" xml:space="preserve">
-    <value>J’ai ouï de sinistres cris au-dehors, glaçant mon sang dans mes veines. Une créature rôde dans les ombres. Prends garde à toi, voyageur.</value>
+    <value>J'ai ouï de sinistres cris au-dehors, qui m'ont glacé le sang. Une créature rôde dans les ombres. Prends garde à toi, voyageur.</value>
   </data>
   <data name="ArminMeetingFirstBossDefeated" xml:space="preserve">
-    <value>La rumeur s’est répandue : vous avez terrassé ce monstre abominable. Jamais je n’aurais cru votre force si grande. C’est une bénédiction que de vous compter parmi nous ! Recevez ma gratitude éternelle. Que puis-je faire pour vous témoigner ma reconnaissance ?</value>
+    <value>La rumeur s'est répandue : tu as terrassé ce monstre abominable. Jamais je n'aurais cru ta force si grande. C'est une bénédiction que de te compter parmi nous ! Reçois ma gratitude éternelle. Que puis-je faire pour te témoigner ma reconnaissance ?</value>
   </data>
   <data name="ArminMeetingFirstBossHere" xml:space="preserve">
-    <value>Des voyageurs ont confirmé la présence d’un ennemi redoutable rôdant dans ces terres. Si seulement une âme assez vaillante pouvait nous délivrer de ce fléau… Puissent les palissades du camp tenir bon jusque-là.</value>
+    <value>Des voyageurs ont confirmé la présence d'un ennemi redoutable rôdant dans ces terres. Si seulement une âme assez vaillante pouvait nous délivrer de ce fléau… Puissent les palissades du camp tenir bon jusque-là.</value>
   </data>
   <data name="ArminMeetingPlayerLowLife" xml:space="preserve">
     <value>Par les dieux, tu sembles à bout de forces ! Repose-toi un instant, ce camp est fait pour offrir un havre aux âmes éreintées.</value>
@@ -190,16 +190,16 @@
     <value>Voilà une bourse bien lourde que tu portes là. Puisse-t-elle servir à relever Oneheim et à bâtir de nouvelles espérances.</value>
   </data>
   <data name="ArminOneheimWasASmallVillage" xml:space="preserve">
-    <value>Oneheim était un petit village au nord-est du [gold]vieux royaume[/]. Il y a 21 moissons de cela, une [red]terrible catastrophe[/] eu lieu et le village fut [red]détruit[/]. J'ai commencé à reconstruire le village il y a peu, mais les environs sont devenus très [red]dangereux[/].</value>
+    <value>Oneheim était un petit village au nord-est du [gold]vieux royaume[/]. Il y a 21 moissons de cela, une [red]terrible catastrophe[/] eut lieu et le village fut [red]détruit[/]. J'ai commencé à le reconstruire il y a peu, mais les environs sont devenus très [red]dangereux[/].</value>
   </data>
   <data name="ArminPreventionForTheSiege" xml:space="preserve">
-    <value>C'est une bonne question. Actuellement, les palissades ont l'air de tenir (état: {0}/{1}). [red]4 ennemis[/] bien organisés ou un ennemi [red]très puissant[/] pourraient lancer un assaut et la structure prendrait des [red]dégâts[/]. Il est possible lors des assauts que certains ennemis parviennent à entrer dans le camp. Et dans le pire des cas, le camp serait [red]détruit[/], nous serions submergés et nous n'aurions plus aucun moyen de nous protéger. C'est pourquoi, il est important d'agir vite, de repousser l'assaut, si possible de recruter un maximum pour se défendre.</value>
+    <value>C'est une bonne question. Actuellement, les palissades ont l'air de tenir (état : {0}/{1}). [red]4 ennemis[/] bien organisés ou un ennemi [red]très puissant[/] pourraient lancer un assaut et la structure subirait des [red]dégâts[/]. Pendant un assaut, certains ennemis peuvent parvenir à entrer dans le camp. Dans le pire des cas, le camp serait [red]détruit[/], nous serions submergés et nous n'aurions plus aucun moyen de nous protéger. C'est pourquoi il est important d'agir vite, de repousser l'assaut et, si possible, de recruter un maximum de monde pour nous défendre.</value>
   </data>
   <data name="ArminRepairPitch" xml:space="preserve">
-    <value>Je peux réparer le camp pour [gold]{0} d'or[/] ([green]+{1} de vie du camp[/]).</value>
+    <value>Je peux réparer le camp pour [gold]{0} pièces d'or[/] ([green]+{1} PV pour le camp[/]).</value>
   </data>
   <data name="ArminTalkingAboutBoss" xml:space="preserve">
-    <value>Je suis sûr de l'avoir vu ! Je ne suis pas fou. Il y a un [red]{0}[/] qui rode dans les plaines.</value>
+    <value>Je suis sûr de l'avoir vu ! Je ne suis pas fou. L'ennemi qui rôde dans les plaines, c'est : [red]{0}[/].</value>
   </data>
   <data name="Armor" xml:space="preserve">
     <value>Armure</value>
@@ -217,40 +217,40 @@
     <value>Camp de base</value>
   </data>
   <data name="BaseCampHp" xml:space="preserve">
-    <value>Etat du camp de base : </value>
+    <value>État du camp de base : </value>
   </data>
   <data name="BeCarefullYouAreNotSafeHere" xml:space="preserve">
-    <value>Soyez prudent, des ennemis rôdent ...</value>
+    <value>Soyez prudent, des ennemis rôdent...</value>
   </data>
   <data name="BerserkerNecklace" xml:space="preserve">
     <value>Collier du berserker</value>
   </data>
   <data name="BerserkerNecklaceDescription" xml:space="preserve">
-    <value>+{0}% de dommage des coups critiques</value>
+    <value>+{0} % de dégâts critiques</value>
   </data>
   <data name="BladeOfHeroes" xml:space="preserve">
     <value>Lame des héros</value>
   </data>
   <data name="BladeOfHeroesDescription" xml:space="preserve">
-    <value>+{0}% force contre les boss</value>
+    <value>+{0} % de force contre les boss</value>
   </data>
   <data name="BootsOfEchoStep" xml:space="preserve">
     <value>Bottes de pas léger</value>
   </data>
   <data name="BootsOfEchoStepDescription" xml:space="preserve">
-    <value>L'esquive augmente de {0}% si plus rapide que l'adversaire</value>
+    <value>+{0} % d'esquive si vous êtes plus rapide que l'adversaire</value>
   </data>
   <data name="Brigand" xml:space="preserve">
     <value>Brigand de Pierre-Percée</value>
   </data>
   <data name="ButchersThornChaplet" xml:space="preserve">
-    <value>Chapelet d'épines du Boucher</value>
+    <value>Chapelet d'épines du boucher</value>
   </data>
   <data name="ButchersThornChapletDescription" xml:space="preserve">
-    <value>Réduit la force des cultistes de {0}%</value>
+    <value>Réduit la force des cultistes de {0} %</value>
   </data>
   <data name="CampAlreadyRepair" xml:space="preserve">
-    <value>Le camp est déjà réparé.</value>
+    <value>Le camp est déjà en parfait état.</value>
   </data>
   <data name="CanYouHealMe" xml:space="preserve">
     <value>Pouvez-vous me soigner ?</value>
@@ -262,13 +262,13 @@
     <value>Cape d'invisibilité</value>
   </data>
   <data name="CapeOfInvisibilityDescription" xml:space="preserve">
-    <value>Réduit de {0} la vision des ennemis.</value>
+    <value>Réduit de {0} la vision des ennemis</value>
   </data>
   <data name="CaveTroll" xml:space="preserve">
     <value>Troll des cavernes</value>
   </data>
   <data name="Champion" xml:space="preserve">
-    <value>Champion Main de la chair</value>
+    <value>Champion, Main de la chair</value>
   </data>
   <data name="ChiefBrigand" xml:space="preserve">
     <value>Chef des brigands de Pierre-Percée</value>
@@ -286,10 +286,10 @@
     <value>Cultiste de la viande fraîche</value>
   </data>
   <data name="DaggerOfLifeSteal" xml:space="preserve">
-    <value>Dague du voleur de vie</value>
+    <value>Dague voleuse de vie</value>
   </data>
   <data name="DaggerOfLifeStealDescription" xml:space="preserve">
-    <value>60% de chances de voler {0} de vie lorsqu'on touche l'ennemi.</value>
+    <value>60 % de chances de voler jusqu'à {0} PV à l'ennemi touché</value>
   </data>
   <data name="Day" xml:space="preserve">
     <value>Jour</value>
@@ -298,10 +298,10 @@
     <value>Esclave démoniaque</value>
   </data>
   <data name="DoomReaper" xml:space="preserve">
-    <value>Faucheur de l'Apocalypse</value>
+    <value>Faucheur de l'apocalypse</value>
   </data>
   <data name="Dropped" xml:space="preserve">
-    <value>Lâche</value>
+    <value>Vous lâchez</value>
   </data>
   <data name="Drunkard" xml:space="preserve">
     <value>Ivrogne</value>
@@ -310,46 +310,46 @@
     <value>Bourse enchantée</value>
   </data>
   <data name="EnchantedPouchDescription" xml:space="preserve">
-    <value>+{0}% d’or supplémentaire après chaque victoire</value>
+    <value>+{0} % d'or après chaque victoire</value>
   </data>
   <data name="EnemyDefeated" xml:space="preserve">
     <value>Ennemi vaincu !</value>
   </data>
   <data name="EnemyIsUnderTrollMushroomEffect" xml:space="preserve">
-    <value>L'ennemi est sous l'effet du champignon des trolls, il ne peut pas attaquer pour le moment.</value>
+    <value>L'ennemi est sous l'effet du champignon de troll. Il ne peut pas attaquer ce tour-ci.</value>
   </data>
   <data name="EngravedFangs" xml:space="preserve">
     <value>Crocs gravés</value>
   </data>
   <data name="EngravedFangsDescription" xml:space="preserve">
-    <value>Réduit l'armure des bêtes sauvages de {0}%</value>
+    <value>Réduit l'armure des bêtes sauvages de {0} %</value>
   </data>
   <data name="FeathersOfHope" xml:space="preserve">
     <value>Plumes de l'espoir</value>
   </data>
   <data name="FeathersOfHopeDescription" xml:space="preserve">
-    <value>Gagne {0} vie par esquive.</value>
+    <value>Rend {0} PV à chaque esquive</value>
   </data>
   <data name="FidelityCard" xml:space="preserve">
     <value>Carte de fidélité</value>
   </data>
   <data name="FidelityCardDescription" xml:space="preserve">
-    <value>{0}% de réduction chez les marchands</value>
+    <value>{0} % de réduction chez les marchands</value>
   </data>
   <data name="Fight" xml:space="preserve">
-    <value>Combat</value>
+    <value>Combat !</value>
   </data>
   <data name="FluteOfHunter" xml:space="preserve">
     <value>Flûte du chasseur</value>
   </data>
   <data name="FluteOfHunterDescription" xml:space="preserve">
-    <value>Réduit la force des bêtes sauvages de {0}%</value>
+    <value>Réduit la force des bêtes sauvages de {0} %</value>
   </data>
   <data name="FoundItem" xml:space="preserve">
-    <value>Objet trouvé: {0} - {1}</value>
+    <value>Objet trouvé : {0} - {1}</value>
   </data>
   <data name="GameOverPressEnterToExit" xml:space="preserve">
-    <value>Game Over ! Appuyez sur Entrée pour continuer.</value>
+    <value>Partie terminée ! Appuyez sur Entrée pour continuer.</value>
   </data>
   <data name="GlassesOfClairvoyance" xml:space="preserve">
     <value>Lunettes de clairvoyance</value>
@@ -373,13 +373,13 @@
     <value>Le {0} a été détruit !</value>
   </data>
   <data name="HawkEye" xml:space="preserve">
-    <value>Pendentif d'oeil de faucon</value>
+    <value>Pendentif d'œil de faucon</value>
   </data>
   <data name="HawkEyeDescription" xml:space="preserve">
-    <value>{0}% de chance de trouver de meilleurs bonus de vision</value>
+    <value>{0} % de chances de trouver de meilleurs bonus de vision</value>
   </data>
   <data name="HealedHpForGold" xml:space="preserve">
-    <value>Soigné de {0} de vie contre {1} d'or.</value>
+    <value>Vous récupérez {0} PV pour {1} pièces d'or.</value>
   </data>
   <data name="Hellhound" xml:space="preserve">
     <value>Chien des enfers</value>
@@ -388,19 +388,19 @@
     <value>Obélisque infernal</value>
   </data>
   <data name="HighPriest" xml:space="preserve">
-    <value>Grand prêtre Prophète de la viande</value>
+    <value>Grand prêtre, Prophète de la viande</value>
   </data>
   <data name="HolyBible" xml:space="preserve">
     <value>Bible sacrée</value>
   </data>
   <data name="HolyBibleDescription" xml:space="preserve">
-    <value>Réduit la force des morts-vivants de {0}%</value>
+    <value>Réduit la force des morts-vivants de {0} %</value>
   </data>
   <data name="HolyWater" xml:space="preserve">
     <value>Eau bénite</value>
   </data>
   <data name="HolyWaterDescription" xml:space="preserve">
-    <value>Réduit l'armure des démons de {0}%</value>
+    <value>Réduit l'armure des démons de {0} %</value>
   </data>
   <data name="HP" xml:space="preserve">
     <value>Vie</value>
@@ -412,7 +412,7 @@
     <value>Inventaire</value>
   </data>
   <data name="InventoryFull" xml:space="preserve">
-    <value>Inventaire plein. Choisis un objet à lâcher :</value>
+    <value>Inventaire plein. Choisissez un objet à lâcher :</value>
   </data>
   <data name="IsUnderAttack" xml:space="preserve">
     <value>est attaqué</value>
@@ -430,22 +430,22 @@
     <value>Zombie rampant</value>
   </data>
   <data name="Level" xml:space="preserve">
-    <value>Level</value>
+    <value>Niveau</value>
   </data>
   <data name="LifePoint" xml:space="preserve">
     <value>Vie</value>
   </data>
   <data name="LightningAmulet" xml:space="preserve">
-    <value>Amulette de lumière</value>
+    <value>Amulette de foudre</value>
   </data>
   <data name="LightningAmuletDescription" xml:space="preserve">
-    <value>Réduit la force des démons de {0}%</value>
+    <value>Réduit la force des démons de {0} %</value>
   </data>
   <data name="LuckyMillorLeftHand" xml:space="preserve">
-    <value>Main Gauche de Millor</value>
+    <value>Main gauche de Millor le chanceux</value>
   </data>
   <data name="LuckyMillorLeftHandDescription" xml:space="preserve">
-    <value>+{0}% de chance de trouver de meilleurs bonus</value>
+    <value>+{0} % de chances de trouver de meilleurs bonus</value>
   </data>
   <data name="Lvl" xml:space="preserve">
     <value>Niv.</value>
@@ -454,7 +454,7 @@
     <value>Vie max</value>
   </data>
   <data name="MaxLifePoint" xml:space="preserve">
-    <value>Vie maximum</value>
+    <value>Vie max</value>
   </data>
   <data name="MaybeLater" xml:space="preserve">
     <value>Peut-être plus tard.</value>
@@ -472,13 +472,13 @@
     <value>Nuit</value>
   </data>
   <data name="NoCampToRepair" xml:space="preserve">
-    <value>Il n'y a plus de camp à réparer. Tout est détruit.</value>
+    <value>Il n'y a plus de camp à réparer.</value>
   </data>
   <data name="NordheimWatcherLantern" xml:space="preserve">
-    <value>Lanterne du veilleur du Nordheim</value>
+    <value>Lanterne du veilleur de Nordheim</value>
   </data>
   <data name="NordheimWatcherLanternDescription" xml:space="preserve">
-    <value>Réduit la force des hors-la-loi de {0}%</value>
+    <value>Réduit la force des hors-la-loi de {0} %</value>
   </data>
   <data name="NotEnoughGold" xml:space="preserve">
     <value>Vous n'avez pas assez d'or pour ça.</value>
@@ -499,10 +499,10 @@
     <value>Ok</value>
   </data>
   <data name="OldGiantWoodenClub" xml:space="preserve">
-    <value>Vieux gourdin géant en bois</value>
+    <value>Vieux gourdin de géant en bois</value>
   </data>
   <data name="OldGiantWoodenClubDescription" xml:space="preserve">
-    <value>Casse {0} d'armure quand moins de force que l'armure de l'adversaire</value>
+    <value>Casse {0} d'armure si votre force est inférieure à l'armure adverse</value>
   </data>
   <data name="OneheimGuard" xml:space="preserve">
     <value>Garde d'Oneheim</value>
@@ -511,10 +511,10 @@
     <value>Surveillant infernal</value>
   </data>
   <data name="PaladinNecklace" xml:space="preserve">
-    <value>Pendentif du paladin</value>
+    <value>Collier du paladin</value>
   </data>
   <data name="PaladinNecklaceDescription" xml:space="preserve">
-    <value>Réduit les dégâts de coup critique de l'adversaire de {0}%</value>
+    <value>Réduit les dégâts critiques des ennemis de {0} %</value>
   </data>
   <data name="PayAndHeal" xml:space="preserve">
     <value>Payer et se soigner</value>
@@ -523,7 +523,7 @@
     <value>Payer et réparer</value>
   </data>
   <data name="Picked" xml:space="preserve">
-    <value>pris</value>
+    <value>vous prenez</value>
   </data>
   <data name="Pickpocket" xml:space="preserve">
     <value>Voleur</value>
@@ -535,7 +535,7 @@
     <value>Joueur</value>
   </data>
   <data name="PressAnyKeyToContinue" xml:space="preserve">
-    <value>Appuyez sur n'importe quelle touche pour quitter ...</value>
+    <value>Appuyez sur n'importe quelle touche pour continuer...</value>
   </data>
   <data name="Priest" xml:space="preserve">
     <value>Prêtre écarlate</value>
@@ -544,13 +544,13 @@
     <value>Clé du prospecteur</value>
   </data>
   <data name="ProspectorKeyDescription" xml:space="preserve">
-    <value>+{0} coffre(s) à chaque vague</value>
+    <value>+{0} coffres à chaque vague</value>
   </data>
   <data name="Quit" xml:space="preserve">
     <value>Quitter</value>
   </data>
   <data name="RepairedCampForHpCost" xml:space="preserve">
-    <value>Camp réparé de +{0} de vie pour {1} d'or.</value>
+    <value>Camp réparé : +{0} PV pour {1} pièces d'or.</value>
   </data>
   <data name="RepairTheCamp" xml:space="preserve">
     <value>Il faudrait réparer le camp.</value>
@@ -565,52 +565,52 @@
     <value>Anneau d'endurance</value>
   </data>
   <data name="RingOfEnduranceDescription" xml:space="preserve">
-    <value>Confère +{0} de vie au début de chaque combat</value>
+    <value>Rend {0} PV au début de chaque combat</value>
   </data>
   <data name="RoyalGuardGauntlet" xml:space="preserve">
     <value>Gant de la Garde Royale</value>
   </data>
   <data name="RoyalGuardGauntletDescription" xml:space="preserve">
-    <value>+{0}% chance de coup critique</value>
+    <value>+{0} % de chances de coup critique</value>
   </data>
   <data name="RoyalGuardShield" xml:space="preserve">
     <value>Bouclier de la Garde Royale</value>
   </data>
   <data name="RoyalGuardShieldDescription" xml:space="preserve">
-    <value>Réduit les chances de coup critiques des ennemis de {0}%</value>
+    <value>Réduit les chances de coup critique des ennemis de {0} %</value>
   </data>
   <data name="SacredCrucifix" xml:space="preserve">
     <value>Crucifix sacré</value>
   </data>
   <data name="SacredCrucifixDescription" xml:space="preserve">
-    <value>Réduit l'armure des morts-vivants de {0}%</value>
+    <value>Réduit l'armure des morts-vivants de {0} %</value>
   </data>
   <data name="SauerkrautEffigy" xml:space="preserve">
-    <value>Effigie d'une Choucroute</value>
+    <value>Effigie de choucroute</value>
   </data>
   <data name="SauerkrautEffigyDescription" xml:space="preserve">
-    <value>Réduit l'armure des cultistes de {0}%</value>
+    <value>Réduit l'armure des cultistes de {0} %</value>
   </data>
   <data name="SealOfLivingFlesh" xml:space="preserve">
     <value>Sceau de chair vivante</value>
   </data>
   <data name="SealOfLivingFleshDescription" xml:space="preserve">
-    <value>+{0} de vie à chaque coup critique</value>
+    <value>+{0} PV à chaque coup critique</value>
   </data>
   <data name="SealOfWisdom" xml:space="preserve">
     <value>Sceau de sagesse</value>
   </data>
   <data name="SealOfWisdomDescription" xml:space="preserve">
-    <value>+{0}% d’expérience supplémentaire en combat</value>
+    <value>+{0} % d'expérience après chaque combat</value>
   </data>
   <data name="ShieldOfChampion" xml:space="preserve">
     <value>Bouclier des champions</value>
   </data>
   <data name="ShieldOfChampionDescription" xml:space="preserve">
-    <value>+{0}% d'armure contre les boss.</value>
+    <value>+{0} % d'armure contre les boss</value>
   </data>
   <data name="ShredArmor" xml:space="preserve">
-    <value>détruit {0} d'armure</value>
+    <value>{0} d'armure détruite</value>
   </data>
   <data name="Skeleton" xml:space="preserve">
     <value>Squelette</value>
@@ -622,10 +622,10 @@
     <value>Nid d'araignées</value>
   </data>
   <data name="StealHp" xml:space="preserve">
-    <value>vole {0} de vie</value>
+    <value>{0} PV volés</value>
   </data>
   <data name="StepAndLevel" xml:space="preserve">
-    <value>Pas: {0} | Niveau: {1}</value>
+    <value>Pas : {0} | Niveau : {1}</value>
   </data>
   <data name="Steps" xml:space="preserve">
     <value>Pas</value>
@@ -634,19 +634,19 @@
     <value>Chronomètre</value>
   </data>
   <data name="StopWatchDescription" xml:space="preserve">
-    <value>Ne compte pas un pas tous les {0} pas.</value>
+    <value>Ne compte pas un pas tous les {0} pas</value>
   </data>
   <data name="Strength" xml:space="preserve">
     <value>Force</value>
   </data>
   <data name="StructureUnderAttack" xml:space="preserve">
-    <value>Le {0} est attaqué ! Etat: {1}/{2}</value>
+    <value>Le {0} est attaqué ! État : {1}/{2}</value>
   </data>
   <data name="Sunrise" xml:space="preserve">
     <value>Aube</value>
   </data>
   <data name="Sunset" xml:space="preserve">
-    <value>Soir</value>
+    <value>Crépuscule</value>
   </data>
   <data name="TalismanOfPeace" xml:space="preserve">
     <value>Talisman de la paix</value>
@@ -658,19 +658,19 @@
     <value>Talisman du dernier souffle</value>
   </data>
   <data name="TalismanOfTheLastBreathDescription" xml:space="preserve">
-    <value>Survit une fois par combat à un coup mortel</value>
+    <value>Survit à un coup mortel, une fois par combat</value>
   </data>
   <data name="TheCampIsAlreadyFullyRepair" xml:space="preserve">
     <value>Le camp est déjà complètement réparé.</value>
   </data>
   <data name="TheElderLich" xml:space="preserve">
-    <value>La Liche Ancienne</value>
+    <value>La Liche ancienne</value>
   </data>
   <data name="TheEndPressEnterToExit" xml:space="preserve">
-    <value>The End! Appuyez sur Entrée pour quitter.</value>
+    <value>Fin de la partie ! Appuyez sur Entrée pour quitter.</value>
   </data>
   <data name="TheEnemyDealDamageToYou" xml:space="preserve">
-    <value>L'ennemi vous inflige {0} de dégâts</value>
+    <value>L'ennemi vous inflige {0} dégâts</value>
   </data>
   <data name="TheEnemyDodgedYourAttack" xml:space="preserve">
     <value>L'ennemi a esquivé votre attaque !</value>
@@ -679,34 +679,34 @@
     <value>Le brouillard s'épaissit ! De nouveaux ennemis et trésors sont apparus !</value>
   </data>
   <data name="TheJuvenileGreenWyvern" xml:space="preserve">
-    <value>La Juvénile Wyvern Verte</value>
+    <value>La Jeune Wyverne verte</value>
   </data>
   <data name="TheNightArrives" xml:space="preserve">
-    <value>La nuit s'installe. Il fait froid et sombre. Quelque chose vous observe dans la nuit ...</value>
+    <value>La nuit s'installe. Il fait froid et sombre. Quelque chose vous observe...</value>
   </data>
   <data name="TheSoulbound" xml:space="preserve">
-    <value>Dart, l'âme-liée</value>
+    <value>Dart, l'Âme liée</value>
   </data>
   <data name="TheSunRises" xml:space="preserve">
     <value>Le soleil se lève</value>
   </data>
   <data name="TheSunSets" xml:space="preserve">
-    <value>Le soleil se couche. Soyez prudent la nuit ...</value>
+    <value>Le soleil se couche. Méfiez-vous de la nuit...</value>
   </data>
   <data name="ThornBreastplate" xml:space="preserve">
     <value>Plastron d'épines</value>
   </data>
   <data name="ThornBreastplateDescription" xml:space="preserve">
-    <value>L'adversaire prenne {0} de dégâts si touché</value>
+    <value>Les ennemis subissent {0} dégâts quand ils vous touchent</value>
   </data>
   <data name="TrollMushroom" xml:space="preserve">
     <value>Champignon de troll</value>
   </data>
   <data name="TrollMushroomDescription" xml:space="preserve">
-    <value>Attaque un tour sur 2, +{0}% de dégâts</value>
+    <value>Attaque un tour sur deux, +{0} % de dégâts</value>
   </data>
   <data name="UpgradedItemTo" xml:space="preserve">
-    <value>Améliore l'effet de {0} à {1}</value>
+    <value>Objet amélioré : {0} passe à {1}</value>
   </data>
   <data name="Vision" xml:space="preserve">
     <value>Vision</value>
@@ -733,34 +733,34 @@
     <value>Loup</value>
   </data>
   <data name="XP" xml:space="preserve">
-    <value>Exp.</value>
+    <value>XP</value>
   </data>
   <data name="YannTheSilent" xml:space="preserve">
-    <value>Assassin : Yann le silencieux</value>
+    <value>Assassin : Yann le Silencieux</value>
   </data>
   <data name="YouAlreadyOwnItemNotUpgradable" xml:space="preserve">
     <value>Vous possédez déjà {0}, il n'est pas améliorable.</value>
   </data>
   <data name="YouAreUnderTrollMushroomEffect" xml:space="preserve">
-    <value>Vous êtes sous l'effet du champignon des trolls. Vous ne pouvez pas attaquer maintenant.</value>
+    <value>Vous êtes sous l'effet du champignon de troll. Vous ne pouvez pas attaquer ce tour-ci.</value>
   </data>
   <data name="YouDealDamage" xml:space="preserve">
-    <value>Vous infligez {0} de dégâts</value>
+    <value>Vous infligez {0} dégâts</value>
   </data>
   <data name="YouDefeatedAllBosses" xml:space="preserve">
     <value>Vous avez vaincu tous les boss.</value>
   </data>
   <data name="YouDefeatedAllBossesThanksForPlaying" xml:space="preserve">
-    <value>Vous avez vaincu tous les boss. Merci d'avoir joué ! :)</value>
+    <value>Vous avez vaincu tous les boss. La paix est revenue. Merci d'avoir joué !</value>
   </data>
   <data name="YouDied" xml:space="preserve">
-    <value>Vous êtes mort ...</value>
+    <value>Vous êtes mort...</value>
   </data>
   <data name="YouDodgedTheEnemyAttack" xml:space="preserve">
-    <value>Vous avez esquivé l'attaque de votre ennemi !</value>
+    <value>Vous avez esquivé l'attaque de l'ennemi !</value>
   </data>
   <data name="YouDodgedTheEnemyAttackAndGainHp" xml:space="preserve">
-    <value>Vous avez esquivé l'attaque de votre ennemi et volé {0} de vie !</value>
+    <value>Vous avez esquivé l'attaque de l'ennemi et récupéré {0} PV !</value>
   </data>
   <data name="YouDoNotHaveEnoughGold" xml:space="preserve">
     <value>Vous n'avez pas assez d'or pour cela.</value>
@@ -769,13 +769,13 @@
     <value>Vous avez trouvé un trésor ! Choisissez un bonus :</value>
   </data>
   <data name="YouHealWithYourRingOfEndurance" xml:space="preserve">
-    <value>Vous vous soignez de {0} vie grâce à votre anneau.</value>
+    <value>Votre anneau d'endurance vous rend {0} PV.</value>
   </data>
   <data name="YouLeveledUp" xml:space="preserve">
-    <value>Vous êtes passé niveau {0} !</value>
+    <value>Vous passez au niveau {0} !</value>
   </data>
   <data name="YouSurvivedAFatalBlowWithYourTalisman" xml:space="preserve">
-    <value>Votre talisman vous a sauvé d'un coup fatal et vous a téléporté au camp.</value>
+    <value>Votre talisman vous a sauvé d'un coup fatal et vous a téléporté.</value>
   </data>
   <data name="TeleportedToBaseCamp" xml:space="preserve">
     <value>Vous vous téléportez au camp.</value>
@@ -784,10 +784,10 @@
     <value>Vous avez parlé à {0}.</value>
   </data>
   <data name="YouWereAttackedAndDefeatedYourEnemy" xml:space="preserve">
-    <value>Vous avez été attaqué et vous avez vaincu votre ennemi.</value>
+    <value>Vous avez été attaqué et vous avez vaincu votre ennemi !</value>
   </data>
   <data name="YouWereKilledBy" xml:space="preserve">
-    <value>Vous avez été tué par {0} (lvl {1}).</value>
+    <value>Vous avez été tué par {0} (niv. {1}).</value>
   </data>
   <data name="Zealot" xml:space="preserve">
     <value>Fanatique sanglant</value>
@@ -796,34 +796,34 @@
     <value>Zombie</value>
   </data>
   <data name="IchemIntro1" xml:space="preserve">
-    <value>Salutations voyageur. Es-tu intéressé par un de ces coffres que j'ai trouvé dehors ? C'est seulement {0} or.</value>
+    <value>Salutations, voyageur. Es-tu intéressé par un de ces coffres que j'ai trouvés dehors ? C'est seulement {0} pièces d'or.</value>
   </data>
   <data name="IchemIntro2" xml:space="preserve">
-    <value>Déjà de retour ? Es-tu intéressé par un de ces coffres que j'ai trouvé dehors ? C'est seulement {0} or.</value>
+    <value>Déjà de retour ? Es-tu intéressé par un de ces coffres que j'ai trouvés dehors ? C'est seulement {0} pièces d'or.</value>
   </data>
   <data name="BuyBoonForGold" xml:space="preserve">
-    <value>Acheter un coffre ({0} or)</value>
+    <value>Acheter un coffre ({0} pièces d'or)</value>
   </data>
   <data name="Purchased" xml:space="preserve">
     <value>Acheté</value>
   </data>
   <data name="ChestPriceHasIncreased" xml:space="preserve">
-    <value>Le prix des coffres à augmenté.</value>
+    <value>Le prix des coffres a augmenté.</value>
   </data>
   <data name="Back" xml:space="preserve">
     <value>Retour</value>
   </data>
   <data name="IchemIntroPurchase1" xml:space="preserve">
-    <value>Merci pour ton achat. Un autre coffre ? C'est [gold]{0} or[/].</value>
+    <value>Merci pour ton achat. Un autre coffre ? C'est [gold]{0} pièces d'or[/].</value>
   </data>
   <data name="PileOfZombieCorpses" xml:space="preserve">
     <value>Tas de cadavres de zombies</value>
   </data>
   <data name="RatsNest" xml:space="preserve">
-    <value>Nid de rats enragés</value>
+    <value>Nid de rats</value>
   </data>
   <data name="YoungPriest" xml:space="preserve">
-    <value>Jeune prêtre de la Viande Fraîche</value>
+    <value>Jeune prêtre du culte de la viande fraîche</value>
   </data>
   <data name="HellStele" xml:space="preserve">
     <value>Stèle des enfers</value>
@@ -832,7 +832,7 @@
     <value>Sentinelle brigande</value>
   </data>
   <data name="BaseCampDefendedReward" xml:space="preserve">
-    <value>Le périmètre du camp est sécurisé. Vous gagnez {0} or.</value>
+    <value>Le périmètre du camp est sécurisé. Vous gagnez {0} pièces d'or.</value>
   </data>
   <data name="CouldNotPlaceAnyMercenaryAtThePerimeter" xml:space="preserve">
     <value>Impossible de placer un mercenaire sur le périmètre.</value>
@@ -841,7 +841,7 @@
     <value>Donjon</value>
   </data>
   <data name="EberIntroFirst" xml:space="preserve">
-    <value>Je m'appelle Eber. Je forme les gardes de Oneheim. Vous payez, ils protègent.</value>
+    <value>Je m'appelle Eber. Je forme les gardes d'Oneheim. Vous payez, ils protègent.</value>
   </data>
   <data name="EberIntroReturning" xml:space="preserve">
     <value>L'acier est bon marché, la loyauté beaucoup moins. Besoin de renforts ?</value>
@@ -853,7 +853,7 @@
     <value>Le périmètre d'abord. Les routes ensuite.</value>
   </data>
   <data name="EberSmallTalk3" xml:space="preserve">
-    <value>L'acier de Oneheim ne plie pas.</value>
+    <value>L'acier d'Oneheim ne plie pas.</value>
   </data>
   <data name="EberSmallTalk4" xml:space="preserve">
     <value>Payez maintenant, saignez moins plus tard.</value>
@@ -865,7 +865,7 @@
     <value>démon</value>
   </data>
   <data name="EnemyTypeOutlaws" xml:space="preserve">
-    <value>brigand</value>
+    <value>hors-la-loi</value>
   </data>
   <data name="EnemyTypeUndead" xml:space="preserve">
     <value>mort-vivant</value>
@@ -874,7 +874,7 @@
     <value>bête sauvage</value>
   </data>
   <data name="GambleForGold" xml:space="preserve">
-    <value>Parier pour un objet ({0} or)</value>
+    <value>Parier pour un objet ({0} pièces d'or)</value>
   </data>
   <data name="GambleLost" xml:space="preserve">
     <value>Les dés sont froids. Vous ne gagnez rien.</value>
@@ -883,22 +883,22 @@
     <value>Vous avez gagné {0}.</value>
   </data>
   <data name="HireOneheimGuard" xml:space="preserve">
-    <value>Recruter un garde de Oneheim ({0} or)</value>
+    <value>Recruter un garde d'Oneheim ({0} pièces d'or)</value>
   </data>
   <data name="HireOneheimSquad" xml:space="preserve">
-    <value>Recruter une escouade de Oneheim (3) ({0} or)</value>
+    <value>Recruter 3 gardes d'Oneheim ({0} pièces d'or)</value>
   </data>
   <data name="HiredOneheimGuard" xml:space="preserve">
-    <value>Un garde de Oneheim recruté. Il patrouillera autour du camp et frappera les ennemis proches.</value>
+    <value>Un garde d'Oneheim recruté. Il patrouillera autour du camp et frappera les ennemis proches.</value>
   </data>
   <data name="HiredOneheimSquad" xml:space="preserve">
-    <value>Escouade de Oneheim recrutée. Elle patrouillera le périmètre et interceptera les menaces.</value>
+    <value>Escouade d'Oneheim recrutée. Elle patrouillera autour du camp et interceptera les menaces.</value>
   </data>
   <data name="HiredPartialGuardSquad" xml:space="preserve">
     <value>{0} garde(s) recruté(s). La patrouille commence immédiatement.</value>
   </data>
   <data name="IchemSmallTalk1" xml:space="preserve">
-    <value>Ces terres vous changent. Parfois en mieux.</value>
+    <value>Ces terres te changent. Parfois en mieux.</value>
   </data>
   <data name="IchemSmallTalk2" xml:space="preserve">
     <value>L'or passe. Les choix restent.</value>
@@ -910,7 +910,7 @@
     <value>L'orage approche. On le sent dans la pierre.</value>
   </data>
   <data name="IchemSmallTalk5" xml:space="preserve">
-    <value>Le pouvoir est un poids. Dépensez-le avec sagesse.</value>
+    <value>Le pouvoir est un poids. Dépense-le avec sagesse.</value>
   </data>
   <data name="MercenaryHasSlainEnemy" xml:space="preserve">
     <value>{0} a abattu {1} !</value>
@@ -919,7 +919,7 @@
     <value>{0} a été tué par {1} !</value>
   </data>
   <data name="NightTreasureBonus" xml:space="preserve">
-    <value>Prime de risque nocturne : +{0} or.</value>
+    <value>Prime de risque nocturne : +{0} pièces d'or.</value>
   </data>
   <data name="NoAvailablePerimeterSpots" xml:space="preserve">
     <value>Aucun emplacement disponible sur le périmètre.</value>
@@ -952,7 +952,7 @@
     <value>Type de PNJ inconnu.</value>
   </data>
   <data name="UpgradeFirstItemForGold" xml:space="preserve">
-    <value>Améliorer votre premier objet améliorable ({0} or)</value>
+    <value>Améliorer votre premier objet améliorable ({0} pièces d'or)</value>
   </data>
   <data name="Urd" xml:space="preserve">
     <value>Urd</value>
@@ -973,6 +973,445 @@
     <value>Apportez-moi de l'or et quelque chose qui mérite d'être amélioré.</value>
   </data>
   <data name="YlvaUpgradedItem" xml:space="preserve">
-    <value>{0} est maintenant amélioré à {1}.</value>
+    <value>Objet amélioré : {0} passe à {1}.</value>
   </data>
+  <data name="LeaderboardTitle" xml:space="preserve">
+    <value>Classement - Top 10</value>
+  </data>
+  <data name="NoScoreYet" xml:space="preserve">
+    <value>Aucun score pour l'instant.</value>
+  </data>
+  <data name="LeaderboardLine" xml:space="preserve">
+    <value>{0} pas | {1} | atq {2} / déf {3} / vit {4} / niv {5}</value>
+  </data>
+  <!-- quests -->
+  <data name="Vampire" xml:space="preserve">
+    <value>Vampire</value>
+  </data>
+  <data name="VampireLord" xml:space="preserve">
+    <value>Seigneur vampire</value>
+  </data>
+  <data name="Hunter" xml:space="preserve">
+    <value>Chasseur</value>
+  </data>
+  <data name="MasterHunter" xml:space="preserve">
+    <value>Maître chasseur</value>
+  </data>
+  <data name="OutlawCompanion" xml:space="preserve">
+    <value>Garde hors-la-loi</value>
+  </data>
+  <data name="Morvane" xml:space="preserve">
+    <value>Morvane</value>
+  </data>
+  <data name="Siv" xml:space="preserve">
+    <value>Siv</value>
+  </data>
+  <data name="Corvin" xml:space="preserve">
+    <value>Corvin</value>
+  </data>
+  <data name="Malek" xml:space="preserve">
+    <value>Malek</value>
+  </data>
+  <data name="Vezrith" xml:space="preserve">
+    <value>Vezrith</value>
+  </data>
+  <data name="Halvar" xml:space="preserve">
+    <value>Halvar</value>
+  </data>
+  <data name="Elena" xml:space="preserve">
+    <value>Elena</value>
+  </data>
+  <data name="DirectionHere" xml:space="preserve">
+    <value>juste ici</value>
+  </data>
+  <data name="DirectionNorth" xml:space="preserve">
+    <value>nord</value>
+  </data>
+  <data name="DirectionSouth" xml:space="preserve">
+    <value>sud</value>
+  </data>
+  <data name="DirectionEast" xml:space="preserve">
+    <value>est</value>
+  </data>
+  <data name="DirectionWest" xml:space="preserve">
+    <value>ouest</value>
+  </data>
+  <data name="DirectionNorthEast" xml:space="preserve">
+    <value>nord-est</value>
+  </data>
+  <data name="DirectionNorthWest" xml:space="preserve">
+    <value>nord-ouest</value>
+  </data>
+  <data name="DirectionSouthEast" xml:space="preserve">
+    <value>sud-est</value>
+  </data>
+  <data name="DirectionSouthWest" xml:space="preserve">
+    <value>sud-ouest</value>
+  </data>
+  <data name="AcceptQuest" xml:space="preserve">
+    <value>J'accepte.</value>
+  </data>
+  <data name="QuestAccepted" xml:space="preserve">
+    <value>Nouvelle quête ! L'objectif s'affiche sous la carte.</value>
+  </data>
+  <data name="QuestGiverWaiting" xml:space="preserve">
+    <value>{0} vous attend</value>
+  </data>
+  <data name="QuestDefeatBoss" xml:space="preserve">
+    <value>Vaincre {0} ({1})</value>
+  </data>
+  <data name="QuestBossAppears" xml:space="preserve">
+    <value>{0} est là pour vous !</value>
+  </data>
+  <data name="QuestBossComing" xml:space="preserve">
+    <value>Votre adversaire est en chemin...</value>
+  </data>
+  <data name="QuestReward" xml:space="preserve">
+    <value>Vous recevez {0} pièces d'or et {1} XP.</value>
+  </data>
+  <data name="QuestFailedOtherFaction" xml:space="preserve">
+    <value>Vous avez choisi un autre camp : {0} s'en va.</value>
+  </data>
+  <data name="PayGold" xml:space="preserve">
+    <value>Payer {0} pièces d'or</value>
+  </data>
+  <data name="CampRefusesYou" xml:space="preserve">
+    <value>Les gens du camp ne vous laissent pas entrer pour le moment.</value>
+  </data>
+  <data name="ExpelledFromCamp" xml:space="preserve">
+    <value>Les gens du camp vous ont jeté dehors.</value>
+  </data>
+  <data name="UndeadQuestPitch" xml:space="preserve">
+    <value>Les vivants me craignent, alors que je leur offre l'éternité. Attaquez-vous aux gardes d'Oneheim : tuez-en 10, ils viendront à vous par petits groupes. Puis affrontez la Liche, et prouvez que vous méritez son don.</value>
+  </data>
+  <data name="QuestUndeadGuards" xml:space="preserve">
+    <value>Tuer les gardes d'Oneheim ({0}/{1})</value>
+  </data>
+  <data name="QuestUndeadGuardsArrive" xml:space="preserve">
+    <value>Des gardes d'Oneheim vous traquent !</value>
+  </data>
+  <data name="UndeadOffer" xml:space="preserve">
+    <value>La Liche est tombée, et son pouvoir vous revient. Êtes-vous prêt à quitter le monde des vivants ?</value>
+  </data>
+  <data name="UndeadEffects" xml:space="preserve">
+    <value>+ Ami des morts-vivants
++ Dégâts subis réduits de 20 %
++ 20 % de force en dessous de la moitié de la vie
+- Vision limitée à 1
+- Plus aucun soin au camp
+- Vitesse divisée par 2, et les niveaux ne l'augmentent plus</value>
+  </data>
+  <data name="UndeadJoin" xml:space="preserve">
+    <value>Accepter le pacte.</value>
+  </data>
+  <data name="UndeadRefuse" xml:space="preserve">
+    <value>Je reste parmi les vivants.</value>
+  </data>
+  <data name="UndeadJoined" xml:space="preserve">
+    <value>Votre cœur cesse de battre. Vous êtes désormais un mort-vivant.</value>
+  </data>
+  <data name="UndeadRefused" xml:space="preserve">
+    <value>Morvane disparaît sans un mot, en laissant une bourse derrière elle.</value>
+  </data>
+  <data name="UndeadFriendLine1" xml:space="preserve">
+    <value>Graaah... ami...</value>
+  </data>
+  <data name="UndeadFriendLine2" xml:space="preserve">
+    <value>Tu sens... bon. Tu sens la mort.</value>
+  </data>
+  <data name="UndeadFriendLine3" xml:space="preserve">
+    <value>Tu n'as pas vu... mon bras ?</value>
+  </data>
+  <data name="UndeadBossBetrayal" xml:space="preserve">
+    <value>Tu portes la mort sans l'avoir méritée. À genoux !</value>
+  </data>
+  <data name="UndeadCannotBeHealed" xml:space="preserve">
+    <value>Votre chair est morte : personne ici ne peut vous soigner.</value>
+  </data>
+  <data name="WildQuestPitch" xml:space="preserve">
+    <value>Vous les entendez gémir ? Les hommes ont truffé la forêt de pièges. Détruisez 10 pièges à loup, puis tuez 5 chasseurs. Leur maître voudra se venger : il ne traque ses proies que le jour.</value>
+  </data>
+  <data name="QuestWildTraps" xml:space="preserve">
+    <value>Détruire les pièges à loup ({0}/{1}), le plus proche : {2}</value>
+  </data>
+  <data name="QuestWildTrapDestroyed" xml:space="preserve">
+    <value>Vous détruisez un piège à loup ({0}/{1}).</value>
+  </data>
+  <data name="QuestWildHunters" xml:space="preserve">
+    <value>Tuer les chasseurs ({0}/{1}), le plus proche : {2}</value>
+  </data>
+  <data name="QuestWildWaitForDay" xml:space="preserve">
+    <value>Le maître chasseur vous traquera dès qu'il fera jour</value>
+  </data>
+  <data name="WildOffer" xml:space="preserve">
+    <value>La forêt respire à nouveau. La meute vous reconnaît : voulez-vous courir avec elle ?</value>
+  </data>
+  <data name="WildEffects" xml:space="preserve">
+    <value>+ Ami des bêtes sauvages
++ 20 % de force et de vitesse la nuit
++ 1 de vision la nuit
+- 20 % de force et de vitesse le jour
+- Le camp vous est fermé la nuit</value>
+  </data>
+  <data name="WildJoin" xml:space="preserve">
+    <value>Rejoindre la meute.</value>
+  </data>
+  <data name="WildRefuse" xml:space="preserve">
+    <value>Ma place est parmi les hommes.</value>
+  </data>
+  <data name="WildJoined" xml:space="preserve">
+    <value>Vous hurlez vers le ciel, et la forêt répond. Vous faites partie de la meute.</value>
+  </data>
+  <data name="WildRefused" xml:space="preserve">
+    <value>Siv hoche la tête et vous montre une cachette laissée par les chasseurs.</value>
+  </data>
+  <data name="WildFriendLine1" xml:space="preserve">
+    <value>*renifle votre main, puis vous laisse passer*</value>
+  </data>
+  <data name="WildFriendLine2" xml:space="preserve">
+    <value>*grogne doucement, presque tendrement*</value>
+  </data>
+  <data name="WildFriendLine3" xml:space="preserve">
+    <value>*penche la tête et vous regarde partir*</value>
+  </data>
+  <data name="WildBossBetrayal" xml:space="preserve">
+    <value>*rugit : il ne peut y avoir qu'un seul chef de meute*</value>
+  </data>
+  <data name="OutlawsQuestPitch" xml:space="preserve">
+    <value>Vous avez la tête de quelqu'un qui n'aime pas les règles. Notre bande recrute : 2000 pièces d'or pour entrer, et ensuite vous prenez la place du chef. Par la force, évidemment.</value>
+  </data>
+  <data name="QuestOutlawsPay" xml:space="preserve">
+    <value>Apporter {0} pièces d'or à Corvin</value>
+  </data>
+  <data name="CorvinAsksForGold" xml:space="preserve">
+    <value>Alors, vous avez mes {0} pièces d'or ?</value>
+  </data>
+  <data name="CorvinPaid" xml:space="preserve">
+    <value>Parfait. Le chef est au courant que vous voulez sa place. Bonne chance !</value>
+  </data>
+  <data name="OutlawsOffer" xml:space="preserve">
+    <value>Le chef est à terre ! La bande a besoin d'un nouveau meneur. Vous prenez la place ?</value>
+  </data>
+  <data name="OutlawsEffects" xml:space="preserve">
+    <value>+ Ami des hors-la-loi
++ 20 % d'or trouvé en plus
++ 3 gardes vous escortent, les morts sont remplacés à l'aube
+- Le camp vous est fermé le jour</value>
+  </data>
+  <data name="OutlawsJoin" xml:space="preserve">
+    <value>C'est moi le chef.</value>
+  </data>
+  <data name="OutlawsRefuse" xml:space="preserve">
+    <value>Trouvez quelqu'un d'autre.</value>
+  </data>
+  <data name="OutlawsJoined" xml:space="preserve">
+    <value>La bande vous acclame. Trois gardes vous emboîtent le pas.</value>
+  </data>
+  <data name="OutlawsRefused" xml:space="preserve">
+    <value>Corvin hausse les épaules et vous donne votre part du butin.</value>
+  </data>
+  <data name="OutlawsFriendLine1" xml:space="preserve">
+    <value>Salut, chef.</value>
+  </data>
+  <data name="OutlawsFriendLine2" xml:space="preserve">
+    <value>J'ai rien vu, chef. Comme d'habitude.</value>
+  </data>
+  <data name="OutlawsFriendLine3" xml:space="preserve">
+    <value>Si vous trouvez une bourse, elle est à moi.</value>
+  </data>
+  <data name="OutlawsBossBetrayal" xml:space="preserve">
+    <value>Deux chefs, c'est un de trop. Dégainez !</value>
+  </data>
+  <data name="CultistQuestPitch" xml:space="preserve">
+    <value>L'Affamé vous écoute. Nourrissez-le par votre bouche : mangez 30 cadavres d'hommes ou de bêtes. Ensuite, amenez le marchand du camp jusqu'à l'autel.</value>
+  </data>
+  <data name="QuestCultistEat" xml:space="preserve">
+    <value>Manger des cadavres d'hommes ou de bêtes ({0}/{1})</value>
+  </data>
+  <data name="QuestCultistFetchMerchant" xml:space="preserve">
+    <value>Demander à Ichem, au camp, de vous suivre</value>
+  </data>
+  <data name="QuestCultistAltar" xml:space="preserve">
+    <value>Amener Ichem à l'autel ({0})</value>
+  </data>
+  <data name="QuestCultistMerchantDead" xml:space="preserve">
+    <value>Ichem n'est plus là : Malek n'a plus besoin de vous.</value>
+  </data>
+  <data name="AskMerchantToFollow" xml:space="preserve">
+    <value>Suivez-moi, j'ai une affaire pour vous.</value>
+  </data>
+  <data name="MerchantFollows" xml:space="preserve">
+    <value>Une affaire ? Je vous suis !</value>
+  </data>
+  <data name="CultistOffer" xml:space="preserve">
+    <value>Voici l'autel, et voici l'offrande. Ichem vient de comprendre, et vous supplie. La lame est dans votre main.</value>
+  </data>
+  <data name="CultistEffects" xml:space="preserve">
+    <value>+ Ami des cultistes
++ 15 % de chances de gagner un bonus au hasard à chaque cadavre mangé
+- Plus de marchand
+- La viande avariée peut vous empoisonner</value>
+  </data>
+  <data name="CultistJoin" xml:space="preserve">
+    <value>Sacrifier Ichem.</value>
+  </data>
+  <data name="CultistRefuse" xml:space="preserve">
+    <value>Le laisser partir.</value>
+  </data>
+  <data name="CultistJoined" xml:space="preserve">
+    <value>L'autel boit. L'Affamé connaît désormais votre nom.</value>
+  </data>
+  <data name="CultistRefused" xml:space="preserve">
+    <value>Malek s'enfuit en vous maudissant. Ichem, encore tremblant, vous offre une carte de fidélité (-30 %).</value>
+  </data>
+  <data name="CultistFriendLine1" xml:space="preserve">
+    <value>Qu'il ait faim à travers vous.</value>
+  </data>
+  <data name="CultistFriendLine2" xml:space="preserve">
+    <value>Avez-vous mangé aujourd'hui, mon ami ?</value>
+  </data>
+  <data name="CultistFriendLine3" xml:space="preserve">
+    <value>L'autel parle encore de vous.</value>
+  </data>
+  <data name="CultistBossBetrayal" xml:space="preserve">
+    <value>L'Affamé vous réclame. Sur l'autel.</value>
+  </data>
+  <data name="YouEatACorpse" xml:space="preserve">
+    <value>Vous mangez le cadavre. Rien ne se passe.</value>
+  </data>
+  <data name="CorpseGivesBonus" xml:space="preserve">
+    <value>L'Affamé vous récompense : +1 {0}</value>
+  </data>
+  <data name="RottenMeatPoisonsYou" xml:space="preserve">
+    <value>La viande était avariée : vous êtes empoisonné !</value>
+  </data>
+  <data name="PoisonHurtsYou" xml:space="preserve">
+    <value>Le poison vous brûle l'estomac.</value>
+  </data>
+  <data name="DemonQuestPitch" xml:space="preserve">
+    <value>Je suis enchaîné, petit mortel, mais toi, tu es libre de tuer. Apporte-moi 66 âmes : chaque ennemi abattu en vaut une. Ensuite, brise Azrakel, mon geôlier.</value>
+  </data>
+  <data name="QuestDemonSouls" xml:space="preserve">
+    <value>Récolter des âmes en tuant des ennemis ({0}/{1})</value>
+  </data>
+  <data name="DemonOffer" xml:space="preserve">
+    <value>Azrakel n'est plus ! Prends une part de mon feu, mortel. Il ne te coûtera que ta chair.</value>
+  </data>
+  <data name="DemonEffects" xml:space="preserve">
+    <value>+ Ami des démons
++ Deux fois plus d'XP
++ Les montées de niveau augmentent deux fois plus les stats
+- Vie max divisée par 2, et les niveaux ne l'augmentent plus
+- Le camp vous est fermé pour toujours</value>
+  </data>
+  <data name="DemonJoin" xml:space="preserve">
+    <value>Prendre le feu.</value>
+  </data>
+  <data name="DemonRefuse" xml:space="preserve">
+    <value>Garde ton feu.</value>
+  </data>
+  <data name="DemonJoined" xml:space="preserve">
+    <value>Le feu vous dévore et vous reconstruit. Vous êtes un démon.</value>
+  </data>
+  <data name="DemonRefused" xml:space="preserve">
+    <value>Vezrith éclate de rire, brise sa dernière chaîne et vous jette de l'or.</value>
+  </data>
+  <data name="DemonFriendLine1" xml:space="preserve">
+    <value>Assez chaud pour toi ?</value>
+  </data>
+  <data name="DemonFriendLine2" xml:space="preserve">
+    <value>Laisse-moi une âme ou deux, tu veux ?</value>
+  </data>
+  <data name="DemonFriendLine3" xml:space="preserve">
+    <value>Tu sens encore un peu l'humain.</value>
+  </data>
+  <data name="DemonBossBetrayal" xml:space="preserve">
+    <value>Du feu volé ! Je vais te l'arracher.</value>
+  </data>
+  <data name="VampireQuestPitch" xml:space="preserve">
+    <value>Je chasse les vampires, et leur seigneur se cache tout près. Les siens retiennent une femme dans leur repaire. Trouvez-la, mais ne la libérez pas : revenez d'abord me voir. J'ai un plan.</value>
+  </data>
+  <data name="QuestVampireFindPrisoner" xml:space="preserve">
+    <value>Trouver la prisonnière des vampires</value>
+  </data>
+  <data name="QuestVampireReturn" xml:space="preserve">
+    <value>Retourner voir Halvar</value>
+  </data>
+  <data name="QuestVampireBait" xml:space="preserve">
+    <value>Déposer l'appât à l'endroit indiqué ({0})</value>
+  </data>
+  <data name="QuestVampireBaitPlaced" xml:space="preserve">
+    <value>L'appât est en place. Le seigneur vampire viendra à la nuit.</value>
+  </data>
+  <data name="QuestVampireWaitForNight" xml:space="preserve">
+    <value>Attendre la nuit</value>
+  </data>
+  <data name="HalvarBaitPlan" xml:space="preserve">
+    <value>Vous l'avez ? Bien. Elle sera notre appât. Laissez-la à l'endroit que j'ai marqué, attendez la nuit, et il viendra.</value>
+  </data>
+  <data name="ElenaPrisoner" xml:space="preserve">
+    <value>Par pitié, détachez-moi ! Je suis guérisseuse, je peux vous aider !</value>
+  </data>
+  <data name="FreeElena" xml:space="preserve">
+    <value>La libérer.</value>
+  </data>
+  <data name="KeepElena" xml:space="preserve">
+    <value>La garder captive, pour le plan du chasseur.</value>
+  </data>
+  <data name="ElenaFreed" xml:space="preserve">
+    <value>Merci ! Je vous soignerai gratuitement au camp. Halvar, furieux, quitte la région.</value>
+  </data>
+  <data name="ElenaKept" xml:space="preserve">
+    <value>Elle ne dit plus rien. Vous l'emmenez avec vous.</value>
+  </data>
+  <data name="ElenaIntro" xml:space="preserve">
+    <value>Vous m'avez sauvé la vie. Laissez-moi prendre soin de la vôtre.</value>
+  </data>
+  <data name="ElenaHealForFree" xml:space="preserve">
+    <value>Soignez-moi (gratuit)</value>
+  </data>
+  <data name="ElenaHealed" xml:space="preserve">
+    <value>Elena vous rend {0} PV.</value>
+  </data>
+  <data name="VampireOffer" xml:space="preserve">
+    <value>Vous m'avez vaincu... Personne ne l'avait fait depuis six siècles. Ne m'achevez pas : buvez mon sang, et la nuit sera à vous.</value>
+  </data>
+  <data name="VampireEffects" xml:space="preserve">
+    <value>+ Ami des vampires
++ 1 % de force, d'armure et de vitesse par pourcent de vie au-dessus de 75 %
++ Les cadavres frais rendent 5 % de vie
+- Le camp vous est fermé la nuit
+- Vous perdez 2 % de vie à chaque pas le jour</value>
+  </data>
+  <data name="VampireJoin" xml:space="preserve">
+    <value>Boire son sang.</value>
+  </data>
+  <data name="VampireRefuse" xml:space="preserve">
+    <value>L'achever.</value>
+  </data>
+  <data name="VampireJoined" xml:space="preserve">
+    <value>Le sang est froid, puis brûlant. Vous êtes un vampire.</value>
+  </data>
+  <data name="VampireRefused" xml:space="preserve">
+    <value>Le seigneur tombe en poussière. Vous connaissez désormais les points faibles des vampires (+25 % de dégâts).</value>
+  </data>
+  <data name="VampireFriendLine1" xml:space="preserve">
+    <value>Belle nuit, n'est-ce pas ?</value>
+  </data>
+  <data name="VampireFriendLine2" xml:space="preserve">
+    <value>Méfiez-vous du soleil, jeune sang.</value>
+  </data>
+  <data name="VampireFriendLine3" xml:space="preserve">
+    <value>J'ai senti un chasseur, là-bas. On partage ?</value>
+  </data>
+  <data name="VampireBossBetrayal" xml:space="preserve">
+    <value>Mon sang, dans vos veines ? Je vais le reprendre.</value>
+  </data>
+  <data name="SunlightBurnsYou" xml:space="preserve">
+    <value>Le soleil vous brûle la peau.</value>
+  </data>
+  <data name="FreshBloodHealsYou" xml:space="preserve">
+    <value>Le sang frais vous rend {0} PV.</value>
+  </data>
+  <!-- /quests -->
 </root>

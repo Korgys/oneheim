@@ -42,6 +42,11 @@ public enum EnemyId
     Overseer,
     HellObelisk,
     DoomReaper,
+    // Vampires
+    Vampire,
+    // Humans
+    CampGuard,
+    Hunter,
     // Bosses
     Lich,
     Wyvern,
@@ -50,5 +55,7 @@ public enum EnemyId
     ChiefBrigand,
     YannTheSilent,
     DartTheSoulbound,
-    AzrakelTheForsaken
+    AzrakelTheForsaken,
+    MasterHunter,
+    VampireLord
 }

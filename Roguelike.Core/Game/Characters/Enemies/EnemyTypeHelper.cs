@@ -25,7 +25,7 @@ public static class EnemyTypeHelper
     /// name="size"/> is less than or equal to 0, an empty list is returned.</returns>
     public static List<EnemyType> GetRandomEnemyTypesBag(int size)
     {
-        if (size <= 0 || size >= Enum.GetNames<EnemyType>().Length) 
+        if (size <= 0 || size > Weights.Count) 
             throw new ArgumentOutOfRangeException($"size out of range in GetRandomEnemyTypesBag. Value={size}");
         
         // On construit une "liste pondérée" avec répétitions virtuelles

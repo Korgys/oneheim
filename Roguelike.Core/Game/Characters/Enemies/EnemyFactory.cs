@@ -4,6 +4,7 @@ using Roguelike.Core.Game.Characters.Enemies.Mobs.Demons;
 using Roguelike.Core.Game.Characters.Enemies.Mobs.Humans;
 using Roguelike.Core.Game.Characters.Enemies.Mobs.Outlaws;
 using Roguelike.Core.Game.Characters.Enemies.Mobs.Undeads;
+using Roguelike.Core.Game.Characters.Enemies.Mobs.Vampires;
 using Roguelike.Core.Game.Characters.Enemies.Mobs.Wilds;
 
 namespace Roguelike.Core.Game.Characters.Enemies;
@@ -93,6 +94,17 @@ public class EnemyFactory
 
             EnemyId.DartTheSoulbound => new DartTheSoulbound(x, y, level),
             EnemyId.AzrakelTheForsaken => new AzrakelTheForsaken(x, y, level),
+
+            // Vampires
+            EnemyId.Vampire => new Vampire(x, y, level),
+
+            EnemyId.VampireLord => new VampireLord(x, y, level),
+
+            // Humans
+            EnemyId.CampGuard => new CampGuard(x, y, level),
+            EnemyId.Hunter => new Hunter(x, y, level),
+
+            EnemyId.MasterHunter => new MasterHunter(x, y, level),
 
             _ => throw new ArgumentOutOfRangeException(nameof(EnemyId), enemyId, null)
         };

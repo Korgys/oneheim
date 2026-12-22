@@ -8,6 +8,7 @@ public class Mercenary : Character
     public override string Name { get; set; } = Messages.OneheimGuard;
     public char Character { get; set; } = 'é';
     public int StepsPerTurn { get; set; } = 1;
+    public bool IsCompanion { get; set; } = false; // follows the player instead of guarding the camp
 
     public static Mercenary Create(int x, int y, int playerLevel)
     {

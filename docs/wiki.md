@@ -249,6 +249,47 @@ Apparaît à partir du pas 550, après le premier boss et seulement si aucun bos
 
 Les PNJ de service apparaissent à l'intérieur du camp de base. Si aucune case libre n'est disponible dans le camp, le PNJ n'est pas placé à l'extérieur. Les mercenaires recrutés via Eber sont l'exception : ils sont déployés autour du camp.
 
+## Quêtes et factions
+
+Au début de chaque partie, 2 quêtes sont tirées au hasard parmi les 3 familles de monstres présentes et les vampires. À partir du pas 20, leurs donneurs attendent hors du camp. Les objectifs s'affichent sous la carte, avec la direction des pièges, des chasseurs, de l'autel, de l'appât et des boss (pas celle des PNJ).
+
+| Faction | Donneur | Étapes |
+| --- | --- | --- |
+| Morts-vivants | Morvane | Tuer 10 gardes, qui arrivent par 2 ou 3, puis vaincre la Liche. |
+| Faune sauvage | Siv | Détruire 10 pièges à loup, tuer 5 chasseurs, puis vaincre le maître chasseur, qui apparaît le jour. |
+| Hors-la-loi | Corvin | Payer 2000 pièces d'or, puis vaincre le chef brigand. |
+| Cultistes | Malek | Manger 30 cadavres, puis amener Ichem à l'autel. |
+| Démons | Vezrith | Récolter 66 âmes (une par ennemi tué), puis vaincre Azrakel. |
+| Vampires | Halvar | Trouver Elena, la garder captive, la déposer comme appât, puis vaincre le seigneur vampire, qui apparaît la nuit. |
+
+À la fin d'une quête, le joueur rejoint la faction ou refuse. Règles :
+
+- on n'appartient qu'à une faction à la fois ;
+- rejoindre une faction fait échouer l'autre quête si elle est commencée ; sinon, elle reste disponible et permet de changer de camp ;
+- refuser rapporte de l'or et de l'XP ;
+- les monstres de la faction n'attaquent plus et ne peuvent plus être tués, mais les boss restent hostiles ;
+- le temps est figé tant qu'un boss de quête est vivant, comme pour les autres boss.
+
+| Faction | Bonus | Malus |
+| --- | --- | --- |
+| Morts-vivants | Dégâts subis -20 %, force +20 % sous 50 % de vie | Vision de 1, pas de soin au camp, vitesse divisée par 2 puis figée aux montées de niveau |
+| Faune sauvage | Force et vitesse +20 %, vision +1 la nuit | Force et vitesse -20 % le jour, camp fermé la nuit |
+| Hors-la-loi | Or trouvé +20 %, 3 gardes remplacés à l'aube | Camp fermé le jour |
+| Cultistes | 15 % de chances de bonus par cadavre mangé | Plus de marchand, viande avariée empoisonnée une fois sur deux |
+| Démons | XP doublée, gains de stats doublés par niveau | Vie max divisée par 2 puis figée aux montées de niveau, camp toujours fermé |
+| Vampires | +1 % de force, d'armure et de vitesse par pourcent de vie au-dessus de 75 %, 5 % de vie par cadavre frais | Camp fermé la nuit, 2 % de vie perdus à chaque pas le jour (sans mourir) |
+
+Cas particuliers :
+
+- libérer Elena met fin à la quête des vampires : elle soigne ensuite gratuitement au camp ;
+- épargner Ichem donne une carte de fidélité de -30 % ;
+- refuser l'offre du seigneur vampire donne +25 % de dégâts contre les vampires ;
+- si Ichem meurt, la quête des cultistes échoue ;
+- un cadavre devient avarié après 30 pas ;
+- deux vampires apparaissent chaque nuit une fois leur quête acceptée.
+
+Symboles : `^` piège à loup, `+` autel, `è` Elena, `*` lieu de l'appât, `%` cadavre frais, `~` cadavre avarié.
+
 ## Camp de base
 
 Le camp de base est une structure centrale avec 1000 points de vie. Il peut être attaqué par les ennemis.

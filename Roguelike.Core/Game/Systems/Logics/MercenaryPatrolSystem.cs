@@ -17,7 +17,7 @@ public sealed class MercenaryPatrolSystem : ITurnSystem
 
         foreach (var mercenary in level.Mercenaries.ToList())
         {
-            var enemy = GetAdjacentEnemy(level, mercenary.X, mercenary.Y);
+            var enemy = GetAdjacentEnemy(level, mercenary);
             if (enemy != null)
             {
                 int damage = Math.Max(1, mercenary.Strength - enemy.Armor);
@@ -26,6 +26,7 @@ public sealed class MercenaryPatrolSystem : ITurnSystem
                 if (enemy.LifePoint <= 0)
                 {
                     level.Enemies.Remove(enemy);
+                    level.Quests.OnEnemyKilled(enemy, byPlayer: false);
                     LastMessage = Messages.Format("MercenaryHasSlainEnemy", mercenary.Name, enemy.Name);
                 }
                 else
@@ -43,6 +44,7 @@ public sealed class MercenaryPatrolSystem : ITurnSystem
             }
 
             var seen = level.Enemies
+                .Where(e => IsTarget(level, mercenary, e))
                 .Where(e => Math.Abs(e.X - mercenary.X) <= mercenary.Vision && Math.Abs(e.Y - mercenary.Y) <= mercenary.Vision)
                 .OrderBy(e => Math.Abs(e.X - mercenary.X) + Math.Abs(e.Y - mercenary.Y))
                 .FirstOrDefault();
@@ -53,16 +55,41 @@ public sealed class MercenaryPatrolSystem : ITurnSystem
                 continue;
             }
 
-            PatrolPerimeter(level, mercenary);
+            if (mercenary.IsCompanion)
+                FollowPlayer(level, mercenary);
+            else
+                PatrolPerimeter(level, mercenary);
         }
     }
 
-    private static Enemy? GetAdjacentEnemy(LevelManager level, int x, int y)
+    /// <summary>Companions spare the player's friends, camp guards spare the other humans.</summary>
+    private static bool IsTarget(LevelManager level, Mercenary mercenary, Enemy enemy) =>
+        mercenary.IsCompanion ? !level.IsFriendly(enemy) : enemy.Category != EnemyType.Human;
+
+    /// <summary>Stay close to the player, and catch up directly when left too far behind.</summary>
+    private static void FollowPlayer(LevelManager level, Mercenary companion)
     {
-        foreach (var e in level.Enemies)
+        const int maxDistance = 5;
+        var player = level.Player;
+        int distance = Math.Abs(player.X - companion.X) + Math.Abs(player.Y - companion.Y);
+
+        if (distance > maxDistance && level.TryFindFreeTileNear(player.X, player.Y, out int x, out int y))
         {
-            int dx = Math.Abs(e.X - x);
-            int dy = Math.Abs(e.Y - y);
+            companion.X = x;
+            companion.Y = y;
+        }
+        else if (distance > 1)
+        {
+            MoveTowards(level, companion, player.X, player.Y);
+        }
+    }
+
+    private static Enemy? GetAdjacentEnemy(LevelManager level, Mercenary mercenary)
+    {
+        foreach (var e in level.Enemies.Where(e => IsTarget(level, mercenary, e)))
+        {
+            int dx = Math.Abs(e.X - mercenary.X);
+            int dy = Math.Abs(e.Y - mercenary.Y);
             if (dx + dy == 1) return e;
         }
         return null;

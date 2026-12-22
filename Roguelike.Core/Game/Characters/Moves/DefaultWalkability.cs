@@ -43,6 +43,9 @@ public sealed class DefaultWalkability : IWalkability
         // mercenaries
         foreach (var m in _level.Mercenaries) blocked.Add(Key(m.X, m.Y));
 
+        // npcs
+        foreach (var n in _level.Npcs) blocked.Add(Key(n.X, n.Y));
+
         return blocked;
     }
 }

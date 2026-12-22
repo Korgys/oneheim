@@ -1,9 +1,10 @@
-﻿using Roguelike.Core.Game.Collectables.Items;
+﻿using Roguelike.Core.Game.Characters.Enemies;
+using Roguelike.Core.Game.Collectables.Items;
 using Roguelike.Core.Properties.i18n;
 
 namespace Roguelike.Core.Game.Characters.Players;
 
-public class Player : Character
+public partial class Player : Character
 {
     public override string Name { get; set; } = Messages.Player;
     public static char Character { get; set; } = '@'; // Default player character
@@ -24,13 +25,17 @@ public class Player : Character
     /// Adds experience points to the character and checks for level-up conditions.
     /// </summary>
     /// <param name="amount"></param>
-    public void GainXP(int amount)
+    /// <returns>The experience really gained, faction bonus included.</returns>
+    public int GainXP(int amount)
     {
+        if (Faction == EnemyType.Demon) amount *= 2;
+
         XP += amount;
-        if (XP >= GetNextLevelXP())
+        while (XP >= GetNextLevelXP())
         {
             LevelUp();
         }
+        return amount;
     }
 
     /// <summary>
@@ -43,10 +48,16 @@ public class Player : Character
     {
         Level++;
         int gain = 1 + Level / 4;
+        if (Faction == EnemyType.Demon) gain *= 2;
 
-        if (Armor >= Strength && Armor >= Speed) Armor += gain; // Increase Armor if it's the highest stat
-        else if (Speed >= Armor && Speed >= Strength) Speed += gain; // Increase Speed if it's the highest stat
+        // The undead do not gain speed anymore: they improve their best other stat
+        int speed = Faction == EnemyType.Undead ? -1 : Speed;
+
+        if (Armor >= Strength && Armor >= speed) Armor += gain; // Increase Armor if it's the highest stat
+        else if (speed >= Armor && speed >= Strength) Speed += gain; // Increase Speed if it's the highest stat
         else Strength += gain; // Otherwise, increase Strength
+
+        if (Faction == EnemyType.Demon) return; // demons do not gain max HP anymore
 
         MaxLifePoint += gain * 2; // Increase max HP on level up
         LifePoint += gain * 2;

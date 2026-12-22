@@ -356,7 +356,7 @@ public static class TreasureSelector
         return TryAddItem(p, item, settings, ui);
     }
 
-    private static string TryAddItem(Player player, Item item, GameSettings settings, IInventoryUI ui)
+    public static string TryAddItem(Player player, Item item, GameSettings settings, IInventoryUI ui)
     {
         string message = string.Empty;
         var existing = player.Inventory.FirstOrDefault(i => i.Id == item.Id);

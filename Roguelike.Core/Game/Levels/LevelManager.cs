@@ -8,12 +8,13 @@ using Roguelike.Core.Game.Characters.NPCs.Allies;
 using Roguelike.Core.Game.Characters.Players;
 using Roguelike.Core.Game.Collectables;
 using Roguelike.Core.Game.Collectables.Items;
+using Roguelike.Core.Game.Quests;
 using Roguelike.Core.Game.Structures;
 using Roguelike.Core.Game.Systems.Logics;
 using Roguelike.Core.Properties.i18n;
 using System;
 
-public class LevelManager
+public partial class LevelManager
 {
     public const int GridWidth = 60;
     public const int GridHeight = 22;
@@ -39,7 +40,17 @@ public class LevelManager
     public bool PlayerInCombat { get; set; } = false;
     public int ChestPrice { get; set; } = 50;
 
-    public DayCycle DayCycle { get; set; } = DayCycle.Sunset;
+    private DayCycle _dayCycle = DayCycle.Sunset;
+    public DayCycle DayCycle
+    {
+        get => _dayCycle;
+        set
+        {
+            _dayCycle = value;
+            Player.DayCycle = value; // some factions depend on it
+        }
+    }
+
     /// <summary>Number of player steps for a complete cycle (Sunset -> Night -> Sunrise -> Day -> next Sunset).</summary>
     public int StepsForFullCycle { get; set; } = 100;
 
@@ -51,6 +62,7 @@ public class LevelManager
     {
         _difficultyManager = new DifficultyManager(settings.Difficulty);
         InitializeLevel();
+        Quests = new QuestManager(this, QuestManager.DrawQuests(EnemyTypes, _random));
     }
 
     public bool IsBaseCampUnderAttack()
@@ -68,7 +80,7 @@ public class LevelManager
         foreach (var e in Enemies)
         {
             // Ignore enemies that are inside the structure
-            if (baseCamp.IsInterior(e.X, e.Y)) continue;
+            if (baseCamp.IsInterior(e.X, e.Y) || !IsThreatForCamp(e)) continue;
 
             // Adjacent to any wall tile? (4-neighborhood)
             for (int i = 0; i < walls.Length; i++)
@@ -94,13 +106,13 @@ public class LevelManager
 
     public void PlaceNpc(NpcId id)
     {
-        if (TryFindFreeBaseCampInterior(out var x, out var y))
+        if (TryFindFreeBaseCampInterior(out var x, out var y, forNpc: true))
             Npcs.Add(NpcFactory.CreateNpc(id, x, y));
     }
 
     public bool TeleportPlayerToBaseCamp()
     {
-        if (!TryFindFreeBaseCampInterior(out var x, out var y))
+        if (!Player.CanEnterBaseCamp || !TryFindFreeBaseCampInterior(out var x, out var y))
             return false;
 
         Player.X = x;
@@ -119,7 +131,7 @@ public class LevelManager
 
     public bool ShouldOfferCampTeleportTreasure()
     {
-        if (BaseCamp is not { } baseCamp || baseCamp.IsInterior(Player.X, Player.Y)) return false;
+        if (!Player.CanEnterBaseCamp || BaseCamp is not { } baseCamp || baseCamp.IsInterior(Player.X, Player.Y)) return false;
 
         bool playerLowLife = Player.MaxLifePoint > 0 && Player.LifePoint * 100 <= Player.MaxLifePoint * 25;
         bool npcUnderAttack = Npcs.Any(n => n.LifePoint < n.MaxLifePoint);
@@ -130,7 +142,7 @@ public class LevelManager
 
     private Structure? BaseCamp => Structures.FirstOrDefault(s => s.Name == Messages.BaseCamp);
 
-    private bool TryFindFreeBaseCampInterior(out int x, out int y)
+    private bool TryFindFreeBaseCampInterior(out int x, out int y, bool forNpc = false)
     {
         if (BaseCamp is not { } baseCamp)
         {
@@ -142,6 +154,9 @@ public class LevelManager
             .Where(t => !baseCamp.EntranceTiles.Any(e => e.x == t.x && e.y == t.y) && !IsOccupiedByCharacterOrTreasure(t.x, t.y))
             .OrderBy(_ => _random.Next())
             .ToList();
+
+        // A new NPC must not wall the player in
+        if (forNpc) tiles = tiles.Where(t => KeepsCampWalkable(baseCamp, t)).ToList();
 
         if (tiles.Count > 0)
         {
@@ -181,6 +196,13 @@ public class LevelManager
 
                 // Avoid spawning inside any structure
                 if (Structures.Any(s => s.Contains(x, y)))
+                {
+                    attempts++;
+                    continue;
+                }
+
+                // Avoid hiding a quest giver or a quest tile
+                if (IsReservedByQuest(x, y))
                 {
                     attempts++;
                     continue;
@@ -291,7 +313,7 @@ public class LevelManager
 
         // Limit total mercenaries (optional safety)
         int maxMercs = 12;
-        if (Mercenaries.Count >= maxMercs)
+        if (Mercenaries.Count(m => !m.IsCompanion) >= maxMercs)
         {
             reason = Messages.Get("TooManyMercenariesAlreadyRecruited");
             return false;
@@ -465,6 +487,8 @@ public class LevelManager
             // No spawn inside structures (walls or interior)
             if (Structures.Any(s => s.Contains(sx, sy)))
                 continue;
+
+            if (IsReservedByQuest(sx, sy)) continue;
 
             // Avoid overlapping with treasures or enemies
             if (Treasures.Any(t => t.X == sx && t.Y == sy) || Enemies.Any(e => e.X == sx && e.Y == sy))

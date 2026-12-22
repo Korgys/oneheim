@@ -8,7 +8,7 @@ public class EnemyTypeHelperTests
     [TestMethod]
     public void GetRandomEnemyTypesBag_InvalidSize_Throws()
     {
-        int enumCount = Enum.GetNames<EnemyType>().Length;
+        int familyCount = EnemyTypeHelper.Weights.Count; // families that can be drawn
 
         Assert.ThrowsExactly<ArgumentOutOfRangeException>(() =>
             EnemyTypeHelper.GetRandomEnemyTypesBag(-1));
@@ -17,18 +17,18 @@ public class EnemyTypeHelperTests
             EnemyTypeHelper.GetRandomEnemyTypesBag(0));
 
         Assert.ThrowsExactly<ArgumentOutOfRangeException>(() =>
-            EnemyTypeHelper.GetRandomEnemyTypesBag(enumCount));
+            EnemyTypeHelper.GetRandomEnemyTypesBag(familyCount + 1));
 
         Assert.ThrowsExactly<ArgumentOutOfRangeException>(() =>
-            EnemyTypeHelper.GetRandomEnemyTypesBag(enumCount + 1));
+            EnemyTypeHelper.GetRandomEnemyTypesBag(familyCount + 2));
     }
 
     [TestMethod]
     public void GetRandomEnemyTypesBag_ValidSize_ReturnsThatManyDistinctValidTypes()
     {
-        int enumCount = Enum.GetNames<EnemyType>().Length;
-        // valid size is any 1..(enumCount-1)
-        int size = Math.Max(1, enumCount - 2);
+        int familyCount = EnemyTypeHelper.Weights.Count; // families that can be drawn
+        // valid size is any 1..familyCount
+        int size = Math.Max(1, familyCount - 1);
 
         var result = EnemyTypeHelper.GetRandomEnemyTypesBag(size);
 
@@ -51,8 +51,8 @@ public class EnemyTypeHelperTests
     [TestMethod]
     public void GetRandomEnemyTypesBag_NoImmediateDuplicates_AndNoUnknown()
     {
-        int enumCount = Enum.GetNames<EnemyType>().Length;
-        int size = Math.Max(2, enumCount - 1); // take the max valid size to stress the path
+        int familyCount = EnemyTypeHelper.Weights.Count; // families that can be drawn
+        int size = Math.Max(2, familyCount); // take the max valid size to stress the path
 
         var bag = EnemyTypeHelper.GetRandomEnemyTypesBag(size);
 

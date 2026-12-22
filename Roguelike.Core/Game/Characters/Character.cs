@@ -18,6 +18,11 @@ public abstract class Character
     public int Level { get; set; } = 1; // Character level
     public List<Item> Inventory { get; set; } = new List<Item>();
 
+    // Stats really used in combat. The player's ones depend on the faction joined.
+    public virtual int EffectiveStrength => Strength;
+    public virtual int EffectiveArmor => Armor;
+    public virtual int EffectiveSpeed => Speed;
+
     protected static Random _random = new Random();
 
     public int GetGoldValue()

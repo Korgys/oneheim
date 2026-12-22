@@ -47,7 +47,7 @@ public sealed class WaveAndFogSystem : ITurnSystem
             // Remove weak enemies (level 3 below the wave level)
             if (player.Steps >= 400)
             {
-                var weakEnemies = level.Enemies.Where(e => e.Level <= (player.Steps / 100) - 3);
+                var weakEnemies = level.Enemies.Where(e => e.Quest == null && e.Level <= (player.Steps / 100) - 3);
                 foreach (var weakEnemy in weakEnemies.ToList())
                 {
                     level.Enemies.Remove(weakEnemy);

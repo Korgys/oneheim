@@ -53,8 +53,12 @@ public sealed class CombatManager
         ApplyPreCombatModifiers(player, enemy);   // anti-Undead / Wild / Boss
         ApplyStartOfCombatBonuses(player);        // Ring of Endurance
 
+        // A boss does not forgive a member of its own faction
+        if (enemy is Boss && enemy.Category == player.Faction)
+            _fightLog.Enqueue($"{enemy.Name}: {Messages.Get($"{enemy.Category}BossBetrayal")}");
+
         // Determine initiative from Speed (coin flip on tie)
-        bool playerTurn = DetermineFirstTurn(player.Speed, enemy.Speed, _rng);
+        bool playerTurn = DetermineFirstTurn(player.EffectiveSpeed, enemy.EffectiveSpeed, _rng);
 
         int turn = 1;   // each action
         int round = 1;  // every two actions (player + enemy) => 1 round
@@ -86,7 +90,8 @@ public sealed class CombatManager
                     {
                         _fightLog.Enqueue(Messages.YouSurvivedAFatalBlowWithYourTalisman);
                         TrimLog();
-                        playerTeleportedToCamp = _level.TeleportPlayerToBaseCamp();
+                        playerTeleportedToCamp = true;
+                        if (!_level.TeleportPlayerToBaseCamp()) _level.TeleportPlayerOutside();
                         break;
                     }
                     else if (player.LifePoint <= 0)
@@ -103,6 +108,7 @@ public sealed class CombatManager
                     _fightLog.Enqueue(Messages.EnemyDefeated);
                     TrimLog();
                     _level.Enemies.Remove(enemy);
+                    _level.Quests.OnEnemyKilled(enemy, byPlayer: true);
                     break;
                 }
             }
@@ -119,9 +125,7 @@ public sealed class CombatManager
         int gold = 0, xp = 0;
         if (player.LifePoint > 0 && !playerTeleportedToCamp)
         {
-            gold = enemy.GetGoldValue();
-            xp = enemy.GetXpValue();
-            player.Gold += gold;
+            gold = player.GainGold(enemy.GetGoldValue());
 
             // Apply XP and let the UI show stat changes if needed
             int beforeLevel = player.Level;
@@ -130,7 +134,7 @@ public sealed class CombatManager
             int beforeArm = player.Armor;
             int beforeSpd = player.Speed;
 
-            player.GainXP(xp);
+            xp = player.GainXP(enemy.GetXpValue());
 
             if (player.Level > beforeLevel)
             {
@@ -271,7 +275,7 @@ public sealed class CombatManager
         if (r.ArmorShredded > 0) parts.Add(string.Format(Messages.ShredArmor, r.ArmorShredded));
         if (r.LifeStolen > 0) parts.Add(string.Format(Messages.StealHp, r.LifeStolen));
         if (r.ThornsReflected > 0) parts.Add(string.Format(Messages.AndTakeThornsDamage, r.ThornsReflected));
-        return string.Join($" {Messages.And} ", parts) + ".";
+        return string.Join(", ", parts) + ".";
     }
 
     private static string FormatEnemyAttack(AttackOutcome r)
@@ -288,7 +292,7 @@ public sealed class CombatManager
         if (r.ArmorShredded > 0) parts.Add(string.Format(Messages.ShredArmor, r.ArmorShredded));
         if (r.LifeStolen > 0) parts.Add(string.Format(Messages.StealHp, r.LifeStolen));
         if (r.ThornsReflected > 0) parts.Add(string.Format(Messages.AndTakeThornsDamage, r.ThornsReflected));
-        return string.Join($" {Messages.And} ", parts) + ".";
+        return string.Join(", ", parts) + ".";
     }
 
     private void TrimLog()

@@ -3,6 +3,7 @@ using Roguelike.Core.Game.Abstractions;
 using Roguelike.Core.Game.Characters.NPCs;
 using Roguelike.Core.Game.Characters.NPCs.Dialogues.Texts;
 using Roguelike.Core.Game.Levels;
+using Roguelike.Core.Game.Quests;
 
 public static class NpcDialogManager
 {
@@ -33,6 +34,13 @@ public static class NpcDialogManager
                 break;
             case NpcId.Ylva:
                 NpcDialogues.BuildForYlva(npc, level);
+                break;
+            case NpcId.Elena:
+                NpcDialogues.BuildForElena(npc, level);
+                break;
+            default:
+                var quest = level.Quests.FindByGiver(npc.Id);
+                npc.Root = quest == null ? null : QuestDialogues.BuildForGiver(quest, level);
                 break;
         }
 

@@ -7,6 +7,8 @@ public class Npc : Character
     public NpcId Id { get; set; }
     public char Character { get; set; } // NPC asset
     public override string Name { get; set; }
+    public bool IsProtected { get; set; } // ignored by the enemies
+    public bool IsFollowingPlayer { get; set; }
 
     #region Dialogue
     public bool HasMet { get; set; }

@@ -12,7 +12,7 @@ public class WildBear : Enemy
         Strength = (6 + _random.Next(4)) * level;
         Speed = (6 + _random.Next(2)) * level;
         Vision = 2;
-        Name = Messages.WildLittleBear;
+        Name = Messages.WildBear;
         Category = EnemyType.Wild;
     }
 }
