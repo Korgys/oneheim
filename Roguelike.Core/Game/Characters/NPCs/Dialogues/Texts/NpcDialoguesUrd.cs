@@ -1,3 +1,6 @@
+using Roguelike.Core.Configuration;
+using Roguelike.Core.Game.Abstractions;
+using Roguelike.Core.Game.Collectables;
 using Roguelike.Core.Game.Collectables.Items;
 using Roguelike.Core.Game.Levels;
 using Roguelike.Core.Properties.i18n;
@@ -6,7 +9,7 @@ namespace Roguelike.Core.Game.Characters.NPCs.Dialogues.Texts;
 
 public static partial class NpcDialogues
 {
-    public static void BuildForUrd(Npc npc, LevelManager level)
+    public static void BuildForUrd(Npc npc, LevelManager level, GameSettings settings, IInventoryUI inventoryUI)
     {
         const int cost = 80;
         var player = level.Player;
@@ -27,13 +30,10 @@ public static partial class NpcDialogues
                 if (_random.Next(100) < 45)
                     return Messages.Get("GambleLost");
 
-                if (player.Inventory.Count >= player.MaxInventorySize)
-                    return Messages.InventoryFull;
-
                 var ids = Enum.GetValues<ItemId>();
                 var item = ItemFactory.CreateItem(ids[_random.Next(ids.Length)]);
-                player.Inventory.Add(item);
-                return Messages.Format("GambleWonItem", item.Name);
+                string result = TreasureSelector.TryAddItem(player, item, settings, inventoryUI);
+                return $"{Messages.Format("GambleWonItem", item.Name)}\n{result}";
             },
             Next = mainMenu
         });

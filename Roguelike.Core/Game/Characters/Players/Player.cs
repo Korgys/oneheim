@@ -10,6 +10,12 @@ public partial class Player : Character
     public static char Character { get; set; } = '@'; // Default player character
     public int MaxInventorySize { get; set; } = 3; // Default maximum inventory size
     public int Steps { get; set; } = 0;
+    public bool IsFightingBoss { get; set; } = false; // some items only work against bosses
+
+    private int BossItemPercent(ItemId id) => IsFightingBoss ? GetItemValue(id) : 0;
+
+    /// <returns>The value of an item, or 0 when the player does not own it.</returns>
+    public int GetItemValue(ItemId id) => Inventory.FirstOrDefault(i => i.Id == id)?.Value ?? 0;
 
     /// <summary>
     /// Calculates the experience points required to reach the next level.

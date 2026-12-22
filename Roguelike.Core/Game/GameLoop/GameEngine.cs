@@ -73,7 +73,8 @@ public sealed class GameEngine
 
             // 2) Read/handle player action via controller
             _playerController.ReadAndProcessUserInput();
-            _gameMessage = _playerController.GameMessage ?? string.Empty;
+            var messages = new List<string> { _playerController.GameMessage };
+            _gameMessage = _playerController.GameMessage;
 
             if (_playerController.IsGameEnded)
             {
@@ -83,14 +84,12 @@ public sealed class GameEngine
 
             // 3) Run "before enemies move" systems
             var ctx = new TurnContext(_level, _settings, _difficultyManager);
-            var beforeMsgs = _runner.Run(TurnPhase.BeforeEnemiesMove, ctx);
-            if (beforeMsgs.Any())
-                _gameMessage = string.Join("\n", beforeMsgs);
+            messages.AddRange(_runner.Run(TurnPhase.BeforeEnemiesMove, ctx));
 
             // 4) Enemy movement + eventual combats
             _enemyManager.MoveEnemies();
-            if (!string.IsNullOrWhiteSpace(_enemyManager.CombatMessage))
-                _gameMessage = _enemyManager.CombatMessage!;
+            messages.Add(_enemyManager.CombatMessage ?? string.Empty);
+            _gameMessage = JoinMessages(messages);
             if (_level.Player.LifePoint <= 0)
             {
                 _isGameEnded = true;
@@ -98,9 +97,15 @@ public sealed class GameEngine
             }
 
             // 5) Run "after enemies move" systems
-            var afterMsgs = _runner.Run(TurnPhase.AfterEnemiesMove, ctx);
-            if (afterMsgs.Any())
-                _gameMessage = string.Join("\n", afterMsgs);
+            messages.AddRange(_runner.Run(TurnPhase.AfterEnemiesMove, ctx));
+            _gameMessage = JoinMessages(messages);
+
+            // The last boss is dead: show the end screen right now
+            if (_playerController.IsGameEnded)
+            {
+                _isGameEnded = true;
+                break;
+            }
 
             // 6) Let the renderer surface any consolidated message line(s)
             if (!string.IsNullOrWhiteSpace(_gameMessage))
@@ -121,4 +126,7 @@ public sealed class GameEngine
         );
         _renderer.RenderFrame(endView);
     }
+
+    private static string JoinMessages(IEnumerable<string> messages) =>
+        string.Join("\n", messages.Where(m => !string.IsNullOrWhiteSpace(m)).Distinct());
 }

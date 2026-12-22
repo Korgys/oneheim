@@ -3,6 +3,7 @@
 using Roguelike.Core.Configuration;
 using Roguelike.Core.Utils;
 using Roguelike.Core.Game.Abstractions;
+using Roguelike.Core.Game.Characters.Enemies;
 using Roguelike.Core.Game.Characters.Players;
 using Roguelike.Core.Game.Collectables.Items;
 using Roguelike.Core.Game.Levels;
@@ -47,6 +48,12 @@ public static class TreasureSelector
             if (type != BonusType.Item) usedNonItemTypes.Add(type);
 
             int value = GenerateValueForBonus(type, player, result);
+            if (type == BonusType.Item && value < 0)
+            {
+                types.Remove(BonusType.Item); // no item left to offer
+                continue;
+            }
+
             result.Add(new Treasure { Type = type, Value = value });
         }
 
@@ -212,17 +219,17 @@ public static class TreasureSelector
     /// <summary>
     /// Ensures that the item pool is initialized with a randomized selection of items.
     /// </summary>
-    /// <remarks>This method populates the item pool with a subset of items, excluding those associated with
-    /// the current enemy types. The selection is randomized and limited to a predefined number of items.</remarks>
+    /// <remarks>This method populates the item pool with a subset of items, excluding those made against
+    /// enemy types that are absent from this game. The selection is randomized and limited to a predefined number of items.</remarks>
     private static void EnsureItemPoolInitialized()
     {
         if (_selectedItemPool.Count == 0)
         {
             var all = Enum.GetValues<ItemId>().ToList();
 
-            // Filter on enemy types
+            // Items made against an absent enemy type would be useless
             var excludedItems = new List<ItemId>();
-            foreach (var enemyType in LevelManager.EnemyTypes)
+            foreach (var enemyType in Enum.GetValues<EnemyType>().Except(LevelManager.EnemyTypes))
                 excludedItems.AddRange(ItemIdHelper.GetItemIdsSpecificByEnemyType(enemyType));
 
             var filteredItems = all.Except(excludedItems).ToList();
@@ -244,7 +251,7 @@ public static class TreasureSelector
             ? existing.Value + existing.UpgradableIncrementValue
             : item.Value;
 
-        itemRarity = existing != null ? existing.Rarity + 1 : item.Rarity;
+        itemRarity = existing == null ? item.Rarity : existing.Rarity < ItemRarity.Legendary ? existing.Rarity + 1 : ItemRarity.Legendary;
         return $"{item.Name} : {item.GetEffectDescription(displayValue)}";
     }
 
@@ -299,7 +306,7 @@ public static class TreasureSelector
 
         static ItemRarity MapHealRarity(int amount, Player p)
         {
-            double ratio = p.MaxLifePoint > 0 ? (p.LifePoint * 100) / p.MaxLifePoint : 0;
+            double ratio = p.MaxLifePoint > 0 ? (double)p.LifePoint / p.MaxLifePoint : 0;
 
             if (ratio > 0.25) return ItemRarity.Broken;
             if (ratio > 0.16) return ItemRarity.Common;
@@ -364,20 +371,9 @@ public static class TreasureSelector
         // Existing item
         if (existing != null)
         {
-            if (existing.UpgradableIncrementValue != 0)
+            if (IsUpgradable(existing))
             {
-                existing.Value += existing.UpgradableIncrementValue;
-                if (existing.Rarity < ItemRarity.Legendary) existing.Rarity++;
-
-                // Sort items
-                player.Inventory = [.. player.Inventory.OrderByDescending(i => i.Rarity)];
-
-                // Check if the item is a special item that affects player stats
-                if (existing.Id == ItemId.GlassesOfClairvoyance && player.Vision < existing.Value)
-                {
-                    player.Vision = existing.Value;
-                }
-
+                UpgradeItem(player, existing);
                 return string.Format(Messages.UpgradedItemTo, item.Name, existing.Value);
             }
             else
@@ -386,24 +382,33 @@ public static class TreasureSelector
             }
         }
 
-        // Sort items
-        player.Inventory = [.. player.Inventory.OrderByDescending(i => i.Rarity)];
-
-        // Check if the item is a special item that affects player stats
-        if (item.Id == ItemId.GlassesOfClairvoyance && player.Vision < item.Value)
-        {
-            player.Vision = item.Value;
-        }
-
         // Check if the player can carry more items
-        if (player.Inventory.Count >= 3)
+        if (player.Inventory.Count >= player.MaxInventorySize)
         {
             return HandleFullInventory(player, item, settings, ui);
         }
 
         // Add the item to the inventory
         player.Inventory.Add(item);
+        OnInventoryChanged(player);
         return string.Format(Messages.FoundItem, item.Name, item.EffectDescription);
+    }
+
+    /// <summary>Can this item still be upgraded? Legendary is the maximum.</summary>
+    public static bool IsUpgradable(Item item) => item.UpgradableIncrementValue != 0 && item.Rarity < ItemRarity.Legendary;
+
+    public static void UpgradeItem(Player player, Item item)
+    {
+        item.Value += item.UpgradableIncrementValue;
+        if (item.Rarity < ItemRarity.Legendary) item.Rarity++;
+        OnInventoryChanged(player);
+    }
+
+    /// <summary>Sort the items and apply those that affect the player stats.</summary>
+    private static void OnInventoryChanged(Player player)
+    {
+        player.Inventory = [.. player.Inventory.OrderByDescending(i => i.Rarity)];
+        player.Vision = Math.Max(player.Vision, player.GetItemValue(ItemId.GlassesOfClairvoyance));
     }
 
     private static string HandleFullInventory(Player player, Item newItem, GameSettings settings, IInventoryUI ui)
@@ -415,6 +420,7 @@ public static class TreasureSelector
             var dropped = player.Inventory[dropIndex];
             player.Inventory.RemoveAt(dropIndex);
             player.Inventory.Add(newItem);
+            OnInventoryChanged(player);
 
             return $"{Messages.Dropped} {dropped.Name}, {Messages.Picked} {newItem.Name}.";
         }

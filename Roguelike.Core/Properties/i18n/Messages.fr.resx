@@ -193,7 +193,7 @@
     <value>Oneheim était un petit village au nord-est du [gold]vieux royaume[/]. Il y a 21 moissons de cela, une [red]terrible catastrophe[/] eut lieu et le village fut [red]détruit[/]. J'ai commencé à le reconstruire il y a peu, mais les environs sont devenus très [red]dangereux[/].</value>
   </data>
   <data name="ArminPreventionForTheSiege" xml:space="preserve">
-    <value>C'est une bonne question. Actuellement, les palissades ont l'air de tenir (état : {0}/{1}). [red]4 ennemis[/] bien organisés ou un ennemi [red]très puissant[/] pourraient lancer un assaut et la structure subirait des [red]dégâts[/]. Pendant un assaut, certains ennemis peuvent parvenir à entrer dans le camp. Dans le pire des cas, le camp serait [red]détruit[/], nous serions submergés et nous n'aurions plus aucun moyen de nous protéger. C'est pourquoi il est important d'agir vite, de repousser l'assaut et, si possible, de recruter un maximum de monde pour nous défendre.</value>
+    <value>C'est une bonne question. Actuellement, les palissades ont l'air de tenir (état : {0}/{1}). [red]5 ennemis[/] bien organisés ou un ennemi [red]très puissant[/] pourraient lancer un assaut et la structure subirait des [red]dégâts[/]. Pendant un assaut, certains ennemis peuvent parvenir à entrer dans le camp. Dans le pire des cas, le camp serait [red]détruit[/], nous serions submergés et nous n'aurions plus aucun moyen de nous protéger. C'est pourquoi il est important d'agir vite, de repousser l'assaut et, si possible, de recruter un maximum de monde pour nous défendre.</value>
   </data>
   <data name="ArminRepairPitch" xml:space="preserve">
     <value>Je peux réparer le camp pour [gold]{0} pièces d'or[/] ([green]+{1} PV pour le camp[/]).</value>

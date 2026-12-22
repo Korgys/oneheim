@@ -240,7 +240,8 @@ public sealed class ConsoleRenderer : IRenderer
         // Endgame + tutorial
         if (view.IsGameEnded)
         {
-            if (message != null && message.Contains(Messages.YouDefeatedAllBosses))
+            bool isVictory = message != null && message.Contains(Messages.YouDefeatedAllBosses);
+            if (isVictory)
             {
                 Console.ForegroundColor = ConsoleColor.Red;
                 Console.WriteLine(Messages.TheEndPressEnterToExit);
@@ -253,7 +254,7 @@ public sealed class ConsoleRenderer : IRenderer
             Console.ResetColor();
             Console.ReadLine();
 
-            if (player.LifePoint <= 0)
+            if (player.LifePoint <= 0 || isVictory)
             {
                 SaveGameOverScore(player);
                 Console.WriteLine();

@@ -193,7 +193,7 @@
     <value>Oneheim was a small village in the northeast of the [gold]old kingdom[/]. 21 harvests ago, there was a [red]terrible disaster[/] and the village was [red]destroyed[/]. I started rebuilding it recently, but the surrounding area has become very [red]dangerous[/].</value>
   </data>
   <data name="ArminPreventionForTheSiege" xml:space="preserve">
-    <value>That's a good question. Currently, the palisades seem to be holding (status: {0}/{1}). [red]4 well-organized enemies[/] or one [red]very powerful[/] enemy could launch an assault and the structure would take [red]damage[/]. During an assault, some enemies may manage to enter the camp. In the worst case, the camp would be [red]destroyed[/], we would be overwhelmed and we would no longer have any means of protecting ourselves. That's why it's important to act quickly, to repel the assault and, if possible, to recruit as many people as we can to defend ourselves.</value>
+    <value>That's a good question. Currently, the palisades seem to be holding (status: {0}/{1}). [red]5 well-organized enemies[/] or one [red]very powerful[/] enemy could launch an assault and the structure would take [red]damage[/]. During an assault, some enemies may manage to enter the camp. In the worst case, the camp would be [red]destroyed[/], we would be overwhelmed and we would no longer have any means of protecting ourselves. That's why it's important to act quickly, to repel the assault and, if possible, to recruit as many people as we can to defend ourselves.</value>
   </data>
   <data name="ArminRepairPitch" xml:space="preserve">
     <value>I can repair the camp for [gold]{0} gold[/] ([green]+{1} HP[/]).</value>

@@ -1,4 +1,5 @@
 using Roguelike.Core.Game.Characters.Enemies;
+using Roguelike.Core.Game.Collectables.Items;
 using Roguelike.Core.Game.Systems.Logics;
 
 namespace Roguelike.Core.Game.Characters.Players;
@@ -18,8 +19,8 @@ public partial class Player
     /// <summary>Current moment of the day, kept up to date by the level.</summary>
     public DayCycle DayCycle { get; set; } = DayCycle.Sunset;
 
-    public override int EffectiveStrength => ApplyPercent(Strength, WildPercent + VampirePercent + UndeadRagePercent);
-    public override int EffectiveArmor => ApplyPercent(Armor, VampirePercent);
+    public override int EffectiveStrength => ApplyPercent(Strength, WildPercent + VampirePercent + UndeadRagePercent + BossItemPercent(ItemId.BladeOfHeroes));
+    public override int EffectiveArmor => ApplyPercent(Armor, VampirePercent + BossItemPercent(ItemId.ShieldOfChampion));
     public override int EffectiveSpeed => ApplyPercent(Speed, WildPercent + VampirePercent);
 
     public int EffectiveVision => Faction switch

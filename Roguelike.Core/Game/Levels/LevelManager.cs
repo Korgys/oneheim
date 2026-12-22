@@ -70,6 +70,9 @@ public partial class LevelManager
         var baseCamp = Structures.FirstOrDefault(s => s.Name == Messages.BaseCamp);
         if (baseCamp == null) return false;
 
+        // Same rules as the siege system, which damages the camp
+        if (Player.Steps <= StructureSiegeSystem.MinStepsForSiege) return false;
+
         // Collect walls once
         var walls = baseCamp.WallTiles().ToArray();
         if (walls.Length == 0) return false;
@@ -95,8 +98,7 @@ public partial class LevelManager
             }
         }
 
-        // Rule: at least 4 attackers or any boss adjacent
-        return attackers >= 4 || bossAdjacent;
+        return attackers >= StructureSiegeSystem.MinAttackersForSiege || bossAdjacent;
     }
 
     public void PlaceNpc(NpcId npcId, int x, int y)
@@ -201,8 +203,8 @@ public partial class LevelManager
                     continue;
                 }
 
-                // Avoid hiding a quest giver or a quest tile
-                if (IsReservedByQuest(x, y))
+                // Avoid hiding a character or a quest tile
+                if (IsReservedByQuest(x, y) || IsOccupiedByCharacterOrTreasure(x, y))
                 {
                     attempts++;
                     continue;
@@ -313,7 +315,8 @@ public partial class LevelManager
 
         // Limit total mercenaries (optional safety)
         int maxMercs = 12;
-        if (Mercenaries.Count(m => !m.IsCompanion) >= maxMercs)
+        int freePlaces = maxMercs - Mercenaries.Count(m => !m.IsCompanion);
+        if (freePlaces <= 0)
         {
             reason = Messages.Get("TooManyMercenariesAlreadyRecruited");
             return false;
@@ -322,8 +325,8 @@ public partial class LevelManager
         // Try to place up to 'count' mercs
         foreach (var tile in spawnTiles)
         {
-            if (hired >= count) break;
-            if (IsOccupied(tile.x, tile.y)) continue;
+            if (hired >= Math.Min(count, freePlaces)) break;
+            if (IsOccupiedByCharacterOrTreasure(tile.x, tile.y)) continue;
 
             var m = Mercenary.Create(tile.x, tile.y, Player.Level);
             Mercenaries.Add(m);
@@ -450,9 +453,9 @@ public partial class LevelManager
 
         int level = Player.Steps < 200 ? 1 : Math.Max(2, Player.Level + 1);
         var enemyBag = EnemyBags.GetByLevelAndType(level, EnemyTypes);
-        foreach (var tile in interior.OrderBy(_ => _random.Next()).Take(2))
+        var freeTiles = interior.Where(tile => !Treasures.Any(t => t.X == tile.x && t.Y == tile.y));
+        foreach (var tile in freeTiles.OrderBy(_ => _random.Next()).Take(2).ToList())
         {
-            if (Treasures.Any(t => t.X == tile.x && t.Y == tile.y)) continue;
             Enemies.Add(EnemyFactory.CreateFromBag(enemyBag, tile.x, tile.y, level));
         }
     }
@@ -490,8 +493,8 @@ public partial class LevelManager
 
             if (IsReservedByQuest(sx, sy)) continue;
 
-            // Avoid overlapping with treasures or enemies
-            if (Treasures.Any(t => t.X == sx && t.Y == sy) || Enemies.Any(e => e.X == sx && e.Y == sy))
+            // Avoid overlapping with treasures or characters
+            if (IsOccupiedByCharacterOrTreasure(sx, sy))
                 continue;
 
             x = sx;

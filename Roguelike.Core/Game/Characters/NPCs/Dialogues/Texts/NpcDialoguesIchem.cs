@@ -38,7 +38,6 @@ public static partial class NpcDialogues
         };
 
         var talk = Node(() => smallTalkLines[_random.Next(smallTalkLines.Length)]);
-        talk.Options.Add(new DialogueOption { Label = Messages.Back, Next = null });
 
         DialogueNode? mainMenu = null;
 
@@ -50,6 +49,7 @@ public static partial class NpcDialogues
              ? string.Format(Messages.IchemIntro2, GetCurrentPrice())
              : string.Format(Messages.IchemIntro1, GetCurrentPrice());
         });
+        talk.Options.Add(new DialogueOption { Label = Messages.Back, Next = mainMenu });
 
         mainMenu.Options.Add(new DialogueOption
         {

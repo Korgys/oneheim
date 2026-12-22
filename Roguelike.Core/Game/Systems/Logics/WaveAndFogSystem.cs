@@ -10,6 +10,9 @@ public sealed class WaveAndFogSystem : ITurnSystem
     public TurnPhase Phase => TurnPhase.AfterEnemiesMove;
     public string? LastMessage { get; private set; }
 
+    public const int FirstBossStep = 515;
+
+    private bool _firstWavePlaced = false;
     private bool _firstBossPlaced = false;
     private bool _secondBossPlaced = false;
     private bool _thirdBossPlaced = false;
@@ -32,8 +35,9 @@ public sealed class WaveAndFogSystem : ITurnSystem
         if (player.LifePoint <= 0) return;
 
         // First trigger
-        if (player.Steps == 8)
+        if (player.Steps == 8 && !_firstWavePlaced)
         {
+            _firstWavePlaced = true;
             level.PlaceEnemies(ctx.Difficulty.GetEnemiesNumber());
             LastMessage = Messages.BeCarefullYouAreNotSafeHere;
             return;
@@ -61,7 +65,7 @@ public sealed class WaveAndFogSystem : ITurnSystem
         }
 
         // 1st Boss at 515 steps
-        if (player.Steps >= 515 && !_firstBossPlaced)
+        if (player.Steps >= FirstBossStep && !_firstBossPlaced)
         {
             PlaceBoss(level, player);
             _firstBossPlaced = true;

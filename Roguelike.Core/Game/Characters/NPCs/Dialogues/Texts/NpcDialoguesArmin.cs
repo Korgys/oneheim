@@ -1,6 +1,7 @@
 ﻿using Roguelike.Core.Game.Characters.Enemies.Bosses;
 using Roguelike.Core.Game.Characters.NPCs.Services;
 using Roguelike.Core.Game.Levels;
+using Roguelike.Core.Game.Systems.Logics;
 using Roguelike.Core.Properties.i18n;
 
 namespace Roguelike.Core.Game.Characters.NPCs.Dialogues.Texts;
@@ -59,11 +60,8 @@ public static partial class NpcDialogues
             if (player.Gold > 1000) return playerRichIntro;
 
             if (steps <= 370) return returningIntro;
-            if (steps is > 370 and < 500) return firstBossComingIntro;
-            if (steps >= 500 && hasBoss) return firstBossHereIntro;
-            if (steps >= 500 && !hasBoss) return firstBossDefeatedIntro;
-
-            return returningIntro;
+            if (steps < WaveAndFogSystem.FirstBossStep) return firstBossComingIntro;
+            return hasBoss ? firstBossHereIntro : firstBossDefeatedIntro;
         }
 
         npc.Root = PickRoot();

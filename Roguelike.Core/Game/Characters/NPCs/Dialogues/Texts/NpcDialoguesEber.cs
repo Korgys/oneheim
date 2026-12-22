@@ -13,7 +13,7 @@ public static partial class NpcDialogues
         int GetUnitPrice()
         {
             int basePrice = 120;
-            int owned = level.Mercenaries.Count;
+            int owned = level.Mercenaries.Count(m => !m.IsCompanion);
             return basePrice + Math.Min(owned * 10, 100);
         }
 
@@ -40,10 +40,10 @@ public static partial class NpcDialogues
                 if (!level.TryHireMercenaries(1, out int hired, out string reason))
                     return reason;
 
+                if (hired == 0) return Messages.Get("NoSuitableGuardSpot");
+
                 player.Gold -= price;
-                return hired > 0
-                    ? Messages.Get("HiredOneheimGuard")
-                    : Messages.Get("NoSuitableGuardSpot");
+                return Messages.Get("HiredOneheimGuard");
             },
             Next = mainMenu
         });
@@ -61,7 +61,7 @@ public static partial class NpcDialogues
 
                 if (hired == 0) return Messages.Get("NoSuitableSquadSpots");
 
-                player.Gold -= price;
+                player.Gold -= price * hired / 3; // only pay for the guards really hired
                 return hired == 3
                     ? Messages.Get("HiredOneheimSquad")
                     : Messages.Format("HiredPartialGuardSquad", hired);

@@ -30,7 +30,7 @@ public static class NpcDialogManager
                 NpcDialogues.BuildForOmana(npc, level);
                 break;
             case NpcId.Urd:
-                NpcDialogues.BuildForUrd(npc, level);
+                NpcDialogues.BuildForUrd(npc, level, settings, inventoryUI);
                 break;
             case NpcId.Ylva:
                 NpcDialogues.BuildForYlva(npc, level);
