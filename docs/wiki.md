@@ -251,7 +251,7 @@ Les PNJ de service apparaissent à l'intérieur du camp de base. Si aucune case 
 
 ## Quêtes et factions
 
-Au début de chaque partie, 2 quêtes sont tirées au hasard parmi les 3 familles de monstres présentes et les vampires. À partir du pas 20, leurs donneurs attendent hors du camp. Les objectifs et leur direction s'affichent sous la carte.
+Au début de chaque partie, 2 quêtes sont tirées au hasard parmi les 3 familles de monstres présentes et les vampires. À partir du pas 20, leurs donneurs attendent hors du camp. Les objectifs s'affichent sous la carte, avec la direction des pièges, des chasseurs, de l'autel, de l'appât et des boss (pas celle des PNJ).
 
 | Faction | Donneur | Étapes |
 | --- | --- | --- |

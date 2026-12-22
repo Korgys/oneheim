@@ -23,8 +23,8 @@ public class VampiresQuest : Quest
 
     protected override string DescribeStage(LevelManager level) => Stage switch
     {
-        1 => Messages.Format("QuestVampireFindPrisoner", level.Quests.DirectionToNearestPoint(this)),
-        2 => Messages.Format("QuestVampireReturn", level.Quests.DirectionToNpc(GiverId)),
+        1 => Messages.Get("QuestVampireFindPrisoner"),
+        2 => Messages.Get("QuestVampireReturn"),
         3 => Messages.Format("QuestVampireBait", level.Quests.DirectionToNearestPoint(this)),
         _ => Messages.Get("QuestVampireWaitForNight")
     };

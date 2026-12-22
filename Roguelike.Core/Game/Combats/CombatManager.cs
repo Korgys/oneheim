@@ -275,7 +275,7 @@ public sealed class CombatManager
         if (r.ArmorShredded > 0) parts.Add(string.Format(Messages.ShredArmor, r.ArmorShredded));
         if (r.LifeStolen > 0) parts.Add(string.Format(Messages.StealHp, r.LifeStolen));
         if (r.ThornsReflected > 0) parts.Add(string.Format(Messages.AndTakeThornsDamage, r.ThornsReflected));
-        return string.Join($" {Messages.And} ", parts) + ".";
+        return string.Join(", ", parts) + ".";
     }
 
     private static string FormatEnemyAttack(AttackOutcome r)
@@ -292,7 +292,7 @@ public sealed class CombatManager
         if (r.ArmorShredded > 0) parts.Add(string.Format(Messages.ShredArmor, r.ArmorShredded));
         if (r.LifeStolen > 0) parts.Add(string.Format(Messages.StealHp, r.LifeStolen));
         if (r.ThornsReflected > 0) parts.Add(string.Format(Messages.AndTakeThornsDamage, r.ThornsReflected));
-        return string.Join($" {Messages.And} ", parts) + ".";
+        return string.Join(", ", parts) + ".";
     }
 
     private void TrimLog()

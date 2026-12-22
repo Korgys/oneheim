@@ -170,13 +170,10 @@ public class QuestManager
             if (quest.Status == QuestStatus.Active)
                 lines.Add($"! {quest.GetObjective(_level)}");
             else if (quest.Status == QuestStatus.Available && _level.Npcs.Any(n => n.Id == quest.GiverId))
-                lines.Add($"? {Messages.Format("QuestGiverWaiting", NpcFactory.GetName(quest.GiverId), DirectionToNpc(quest.GiverId))}");
+                lines.Add($"? {Messages.Format("QuestGiverWaiting", NpcFactory.GetName(quest.GiverId))}");
         }
         return lines;
     }
-
-    public string DirectionToNpc(NpcId id) =>
-        DirectionToNearest(_level.Npcs.Where(n => n.Id == id).Select(n => (n.X, n.Y)));
 
     public string DirectionToNearestPoint(Quest quest) =>
         DirectionToNearest(_level.QuestPoints.Where(p => p.Quest == quest).Select(p => (p.X, p.Y)));

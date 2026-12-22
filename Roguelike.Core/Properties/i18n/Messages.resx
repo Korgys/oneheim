@@ -121,34 +121,34 @@
     <value>A boss arrives</value>
   </data>
   <data name="Acolyte" xml:space="preserve">
-    <value>Acolyte Flesh Devourer</value>
+    <value>Flesh Devourer Acolyte</value>
   </data>
   <data name="AlphaWolf" xml:space="preserve">
     <value>Alpha Wolf</value>
   </data>
   <data name="AlreadyFullHealth" xml:space="preserve">
-    <value>You are already full life</value>
+    <value>You are already at full health.</value>
   </data>
   <data name="And" xml:space="preserve">
     <value>and</value>
   </data>
   <data name="AndTakeThornsDamage" xml:space="preserve">
-    <value>and takes {0} thorns damage</value>
+    <value>{0} thorns damage taken</value>
   </data>
   <data name="ANewDayDawns" xml:space="preserve">
     <value>A new day dawns</value>
   </data>
   <data name="ANewTravelerComesToTheBaseCamp" xml:space="preserve">
-    <value>A new traveler comes to the base camp !</value>
+    <value>A new traveler has arrived at the base camp!</value>
   </data>
   <data name="ArbalestOfTheKingsValley" xml:space="preserve">
     <value>Arbalest of the King's Valley</value>
   </data>
   <data name="ArbalestOfTheKingsValleyDescription" xml:space="preserve">
-    <value>Reduce outlaws armor by {0}%</value>
+    <value>Reduces outlaw armor by {0}%</value>
   </data>
   <data name="AreWeSafeHere" xml:space="preserve">
-    <value>Are we safe here ?</value>
+    <value>Are we safe here?</value>
   </data>
   <data name="ArminAreYouSerious" xml:space="preserve">
     <value>Are you serious? When I just explained it to you? Are you half-listening? Are you one of those people who taps their finger to move faster in conversations? You know what? Go ahead if you're so smart, the night is waiting for you...</value>
@@ -157,10 +157,10 @@
     <value>Greetings, traveler. Welcome to Oneheim… or what remains of it. This village is but a heap of ruins. I have raised a camp here and set palisades against the night. Beware, for beyond these walls danger waits at every step.</value>
   </data>
   <data name="ArminHealPitch" xml:space="preserve">
-    <value>I can patch you up for [gold]{0} gold[/]. You will recover up to [green]+{1} HP[/].</value>
+    <value>I can patch you up for [gold]{0} gold[/]. You will recover up to [green]{1} HP[/].</value>
   </data>
   <data name="ArminHealPitchPlayerFullLife" xml:space="preserve">
-    <value>I can heal you. Come again when you will be damaged.</value>
+    <value>I can [green]heal[/] you for [gold]gold[/] if you ever get hurt out there.</value>
   </data>
   <data name="ArminJustTalking1" xml:space="preserve">
     <value>Be careful out there, it gets dark quickly, it's long, and it's hard to see the danger. Stay close to camp, unless you don't value your life.</value>
@@ -190,17 +190,16 @@
     <value>That is a heavy purse you carry. May it serve to raise Oneheim anew and kindle fresh hopes.</value>
   </data>
   <data name="ArminOneheimWasASmallVillage" xml:space="preserve">
-    <value>Oneheim was a small village in the northeast of the old kingdom. There was a [red]disaster[/] and the village was [red]destroyed[/]. 
-I started rebuilding the village recently, but the surrounding area has become very [red]dangerous[/].</value>
+    <value>Oneheim was a small village in the northeast of the [gold]old kingdom[/]. 21 harvests ago, there was a [red]terrible disaster[/] and the village was [red]destroyed[/]. I started rebuilding it recently, but the surrounding area has become very [red]dangerous[/].</value>
   </data>
   <data name="ArminPreventionForTheSiege" xml:space="preserve">
-    <value>That's a good question. Currently, the stockades seem to be holding (status: {0}/{1}). [red]4 well-organized enemies[/] or one [red]very powerful[/] enemy could launch an assault and the structure would take [red]damage[/]. It's possible during assaults that some enemies could manage to enter the camp. And in the worst case, the camp would be [red]destroyed[/], we would be overwhelmed and we would no longer have any means of protecting ourselves. That's why it's important to act quickly, to repel the assault, if possible to recruit as many as possible to defend ourselves.</value>
+    <value>That's a good question. Currently, the palisades seem to be holding (status: {0}/{1}). [red]4 well-organized enemies[/] or one [red]very powerful[/] enemy could launch an assault and the structure would take [red]damage[/]. During an assault, some enemies may manage to enter the camp. In the worst case, the camp would be [red]destroyed[/], we would be overwhelmed and we would no longer have any means of protecting ourselves. That's why it's important to act quickly, to repel the assault and, if possible, to recruit as many people as we can to defend ourselves.</value>
   </data>
   <data name="ArminRepairPitch" xml:space="preserve">
     <value>I can repair the camp for [gold]{0} gold[/] ([green]+{1} HP[/]).</value>
   </data>
   <data name="ArminTalkingAboutBoss" xml:space="preserve">
-    <value>I'm sure I saw him! I'm not crazy. There's a [red]{0}[/] prowling the plains.</value>
+    <value>I'm sure of what I saw! I'm not crazy. The enemy prowling the plains is: [red]{0}[/].</value>
   </data>
   <data name="Armor" xml:space="preserve">
     <value>Armor</value>
@@ -212,7 +211,7 @@ I started rebuilding the village recently, but the surrounding area has become v
     <value>Assassin</value>
   </data>
   <data name="AzrakelTheForsaken" xml:space="preserve">
-    <value>Azrakel, The Forsaken</value>
+    <value>Azrakel, the Forsaken</value>
   </data>
   <data name="BaseCamp" xml:space="preserve">
     <value>Base Camp</value>
@@ -221,7 +220,7 @@ I started rebuilding the village recently, but the surrounding area has become v
     <value>Base Camp HP: </value>
   </data>
   <data name="BeCarefullYouAreNotSafeHere" xml:space="preserve">
-    <value>Be carefull, you are not safe here ...</value>
+    <value>Be careful, you are not safe here...</value>
   </data>
   <data name="BerserkerNecklace" xml:space="preserve">
     <value>Berserker Necklace</value>
@@ -230,16 +229,16 @@ I started rebuilding the village recently, but the surrounding area has become v
     <value>+{0}% critical damage</value>
   </data>
   <data name="BladeOfHeroes" xml:space="preserve">
-    <value>Blade Of Heroes</value>
+    <value>Blade of Heroes</value>
   </data>
   <data name="BladeOfHeroesDescription" xml:space="preserve">
-    <value>+{0}% strengh against bosses</value>
+    <value>+{0}% strength against bosses</value>
   </data>
   <data name="BootsOfEchoStep" xml:space="preserve">
     <value>Boots of Echo Step</value>
   </data>
   <data name="BootsOfEchoStepDescription" xml:space="preserve">
-    <value>Dodge increased by {0}% if your faster than you opponent</value>
+    <value>+{0}% dodge if you are faster than your opponent</value>
   </data>
   <data name="Brigand" xml:space="preserve">
     <value>Brigand of the Pierced Stone</value>
@@ -248,7 +247,7 @@ I started rebuilding the village recently, but the surrounding area has become v
     <value>Butcher's Thorn Chaplet</value>
   </data>
   <data name="ButchersThornChapletDescription" xml:space="preserve">
-    <value>Reduce cultist strengh by {0}%</value>
+    <value>Reduces cultist strength by {0}%</value>
   </data>
   <data name="CampAlreadyRepair" xml:space="preserve">
     <value>The camp is already in perfect shape.</value>
@@ -260,16 +259,16 @@ I started rebuilding the village recently, but the surrounding area has become v
     <value>Can you repair the camp?</value>
   </data>
   <data name="CapeOfInvisibility" xml:space="preserve">
-    <value>Cape Of Invisibility</value>
+    <value>Cape of Invisibility</value>
   </data>
   <data name="CapeOfInvisibilityDescription" xml:space="preserve">
-    <value>Decrease by {0} enemies vision range</value>
+    <value>Reduces the vision of enemies by {0}</value>
   </data>
   <data name="CaveTroll" xml:space="preserve">
     <value>Cave Troll</value>
   </data>
   <data name="Champion" xml:space="preserve">
-    <value>Champion Hand of Flesh</value>
+    <value>Champion, Hand of Flesh</value>
   </data>
   <data name="ChiefBrigand" xml:space="preserve">
     <value>Chief of the Pierced Stone bandits</value>
@@ -284,25 +283,25 @@ I started rebuilding the village recently, but the surrounding area has become v
     <value>Teleport to base camp</value>
   </data>
   <data name="Cultist" xml:space="preserve">
-    <value>Cultist of the fresh meat</value>
+    <value>Fresh Meat Cultist</value>
   </data>
   <data name="DaggerOfLifeSteal" xml:space="preserve">
-    <value>Dagger of life steal</value>
+    <value>Dagger of Life Steal</value>
   </data>
   <data name="DaggerOfLifeStealDescription" xml:space="preserve">
-    <value>60% chances to steal up to {0} life points from the enemy on hit.</value>
+    <value>60% chance to steal up to {0} HP from the enemy on hit</value>
   </data>
   <data name="Day" xml:space="preserve">
     <value>Day</value>
   </data>
   <data name="DemonSlave" xml:space="preserve">
-    <value>Demon slave</value>
+    <value>Demon Slave</value>
   </data>
   <data name="DoomReaper" xml:space="preserve">
     <value>Doom Reaper</value>
   </data>
   <data name="Dropped" xml:space="preserve">
-    <value>Dropped</value>
+    <value>You drop</value>
   </data>
   <data name="Drunkard" xml:space="preserve">
     <value>Drunkard</value>
@@ -311,25 +310,25 @@ I started rebuilding the village recently, but the surrounding area has become v
     <value>Enchanted Pouch</value>
   </data>
   <data name="EnchantedPouchDescription" xml:space="preserve">
-    <value>+{0}% more gold after each victory</value>
+    <value>+{0}% gold after each victory</value>
   </data>
   <data name="EnemyDefeated" xml:space="preserve">
     <value>Enemy defeated!</value>
   </data>
   <data name="EnemyIsUnderTrollMushroomEffect" xml:space="preserve">
-    <value>Enemy is under troll mushroom effect. He cannot attack now.</value>
+    <value>The enemy is under the effect of the troll mushroom. It cannot attack this turn.</value>
   </data>
   <data name="EngravedFangs" xml:space="preserve">
     <value>Engraved Fangs</value>
   </data>
   <data name="EngravedFangsDescription" xml:space="preserve">
-    <value>Reduce beasts armor by {0}%</value>
+    <value>Reduces wild beast armor by {0}%</value>
   </data>
   <data name="FeathersOfHope" xml:space="preserve">
-    <value>Feathers Of Hope</value>
+    <value>Feathers of Hope</value>
   </data>
   <data name="FeathersOfHopeDescription" xml:space="preserve">
-    <value>Gain {0} HP on dodge</value>
+    <value>Restores {0} HP on each dodge</value>
   </data>
   <data name="FidelityCard" xml:space="preserve">
     <value>Fidelity Card</value>
@@ -338,16 +337,16 @@ I started rebuilding the village recently, but the surrounding area has become v
     <value>{0}% discount with merchants</value>
   </data>
   <data name="Fight" xml:space="preserve">
-    <value>Fight !</value>
+    <value>Fight!</value>
   </data>
   <data name="FluteOfHunter" xml:space="preserve">
     <value>Hunter's Flute</value>
   </data>
   <data name="FluteOfHunterDescription" xml:space="preserve">
-    <value>Reduce beasts strengh by {0}%</value>
+    <value>Reduces wild beast strength by {0}%</value>
   </data>
   <data name="FoundItem" xml:space="preserve">
-    <value>Found item: {0} – {1}</value>
+    <value>Found item: {0} - {1}</value>
   </data>
   <data name="GameOverPressEnterToExit" xml:space="preserve">
     <value>Game Over! Press Enter to continue.</value>
@@ -377,10 +376,10 @@ I started rebuilding the village recently, but the surrounding area has become v
     <value>Hawk Eye</value>
   </data>
   <data name="HawkEyeDescription" xml:space="preserve">
-    <value>{0}% chance of finding better bonus vision in chests</value>
+    <value>{0}% chance to find better vision bonuses</value>
   </data>
   <data name="HealedHpForGold" xml:space="preserve">
-    <value>Healed {0} HP for {1} gold.</value>
+    <value>You recover {0} HP for {1} gold.</value>
   </data>
   <data name="Hellhound" xml:space="preserve">
     <value>Hellhound</value>
@@ -389,19 +388,19 @@ I started rebuilding the village recently, but the surrounding area has become v
     <value>Hell Obelisk</value>
   </data>
   <data name="HighPriest" xml:space="preserve">
-    <value>High Priest Prophet of Flesh</value>
+    <value>High Priest, Prophet of Meat</value>
   </data>
   <data name="HolyBible" xml:space="preserve">
     <value>Holy Bible</value>
   </data>
   <data name="HolyBibleDescription" xml:space="preserve">
-    <value>Reduce undead strengh by {0}%</value>
+    <value>Reduces undead strength by {0}%</value>
   </data>
   <data name="HolyWater" xml:space="preserve">
     <value>Holy Water</value>
   </data>
   <data name="HolyWaterDescription" xml:space="preserve">
-    <value>Reduce demon armor by {0}%</value>
+    <value>Reduces demon armor by {0}%</value>
   </data>
   <data name="HP" xml:space="preserve">
     <value>HP</value>
@@ -413,13 +412,13 @@ I started rebuilding the village recently, but the surrounding area has become v
     <value>Inventory</value>
   </data>
   <data name="InventoryFull" xml:space="preserve">
-    <value>Inventory full. Choose item to drop:</value>
+    <value>Inventory full. Choose an item to drop:</value>
   </data>
   <data name="IsUnderAttack" xml:space="preserve">
     <value>is under attack</value>
   </data>
   <data name="JustTalking" xml:space="preserve">
-    <value>Just talking</value>
+    <value>What's new?</value>
   </data>
   <data name="KeepCurrentInventory" xml:space="preserve">
     <value>Keep current inventory</value>
@@ -434,13 +433,13 @@ I started rebuilding the village recently, but the surrounding area has become v
     <value>Level</value>
   </data>
   <data name="LifePoint" xml:space="preserve">
-    <value>LifePoint</value>
+    <value>HP</value>
   </data>
   <data name="LightningAmulet" xml:space="preserve">
     <value>Lightning Amulet</value>
   </data>
   <data name="LightningAmuletDescription" xml:space="preserve">
-    <value>Reduce demon strengh by {0}%</value>
+    <value>Reduces demon strength by {0}%</value>
   </data>
   <data name="LuckyMillorLeftHand" xml:space="preserve">
     <value>Lucky Millor's Left Hand</value>
@@ -455,7 +454,7 @@ I started rebuilding the village recently, but the surrounding area has become v
     <value>Max HP</value>
   </data>
   <data name="MaxLifePoint" xml:space="preserve">
-    <value>MaxLifePoint</value>
+    <value>Max HP</value>
   </data>
   <data name="MaybeLater" xml:space="preserve">
     <value>Maybe later.</value>
@@ -476,10 +475,10 @@ I started rebuilding the village recently, but the surrounding area has become v
     <value>No camp to repair</value>
   </data>
   <data name="NordheimWatcherLantern" xml:space="preserve">
-    <value>Watcher lantern of Nordheim</value>
+    <value>Nordheim Watcher's Lantern</value>
   </data>
   <data name="NordheimWatcherLanternDescription" xml:space="preserve">
-    <value>Reduce outlaws strengh by {0}%</value>
+    <value>Reduces outlaw strength by {0}%</value>
   </data>
   <data name="NotEnoughGold" xml:space="preserve">
     <value>You do not have enough gold.</value>
@@ -488,22 +487,22 @@ I started rebuilding the village recently, but the surrounding area has become v
     <value>There is nothing to repair here.</value>
   </data>
   <data name="Novice" xml:space="preserve">
-    <value>Novice of the fresh meat cult</value>
+    <value>Novice of the Fresh Meat Cult</value>
   </data>
   <data name="NpcDiedKilledBy" xml:space="preserve">
     <value>{0} died, killed by {1}.</value>
   </data>
   <data name="NpcIsAttacked" xml:space="preserve">
-    <value>{0} is attacked ({1}/{2}).</value>
+    <value>{0} is under attack ({1}/{2}).</value>
   </data>
   <data name="Ok" xml:space="preserve">
     <value>Ok</value>
   </data>
   <data name="OldGiantWoodenClub" xml:space="preserve">
-    <value>Old Giant Wooden Club</value>
+    <value>Old Wooden Giant Club</value>
   </data>
   <data name="OldGiantWoodenClubDescription" xml:space="preserve">
-    <value>Breaks {0} armor when less strength than opponent's armor</value>
+    <value>Breaks {0} armor if your strength is lower than the opponent's armor</value>
   </data>
   <data name="OneheimGuard" xml:space="preserve">
     <value>Oneheim Guard</value>
@@ -515,7 +514,7 @@ I started rebuilding the village recently, but the surrounding area has become v
     <value>Paladin Necklace</value>
   </data>
   <data name="PaladinNecklaceDescription" xml:space="preserve">
-    <value>Reduce enemies critical damage by {0}%</value>
+    <value>Reduces critical damage from enemies by {0}%</value>
   </data>
   <data name="PayAndHeal" xml:space="preserve">
     <value>Pay and heal</value>
@@ -524,7 +523,7 @@ I started rebuilding the village recently, but the surrounding area has become v
     <value>Pay and repair</value>
   </data>
   <data name="Picked" xml:space="preserve">
-    <value>picked</value>
+    <value>you take</value>
   </data>
   <data name="Pickpocket" xml:space="preserve">
     <value>Pickpocket</value>
@@ -545,28 +544,28 @@ I started rebuilding the village recently, but the surrounding area has become v
     <value>Prospector's Key</value>
   </data>
   <data name="ProspectorKeyDescription" xml:space="preserve">
-    <value>+{0} treasure chests at each wave</value>
+    <value>+{0} chests each wave</value>
   </data>
   <data name="Quit" xml:space="preserve">
     <value>Quit</value>
   </data>
   <data name="RepairedCampForHpCost" xml:space="preserve">
-    <value>Repaired camp for +{0} HP (cost {1} gold).</value>
+    <value>Camp repaired: +{0} HP for {1} gold.</value>
   </data>
   <data name="RepairTheCamp" xml:space="preserve">
-    <value>Repair the camp.</value>
+    <value>The camp needs repairs.</value>
   </data>
   <data name="Revenant" xml:space="preserve">
     <value>Revenant</value>
   </data>
   <data name="Rewards" xml:space="preserve">
-    <value>Rewards :</value>
+    <value>Rewards:</value>
   </data>
   <data name="RingOfEndurance" xml:space="preserve">
-    <value>Ring Of Endurance</value>
+    <value>Ring of Endurance</value>
   </data>
   <data name="RingOfEnduranceDescription" xml:space="preserve">
-    <value>Grants +{0} HP at the start of each battle</value>
+    <value>Restores {0} HP at the start of each battle</value>
   </data>
   <data name="RoyalGuardGauntlet" xml:space="preserve">
     <value>Royal Guard Gauntlet</value>
@@ -578,40 +577,40 @@ I started rebuilding the village recently, but the surrounding area has become v
     <value>Royal Guard Shield</value>
   </data>
   <data name="RoyalGuardShieldDescription" xml:space="preserve">
-    <value>Reduce enemies critical chance by {0}%</value>
+    <value>Reduces critical chance of enemies by {0}%</value>
   </data>
   <data name="SacredCrucifix" xml:space="preserve">
     <value>Sacred Crucifix</value>
   </data>
   <data name="SacredCrucifixDescription" xml:space="preserve">
-    <value>Reduce undead armor by {0}%</value>
+    <value>Reduces undead armor by {0}%</value>
   </data>
   <data name="SauerkrautEffigy" xml:space="preserve">
-    <value>Sauerkraut effigy</value>
+    <value>Sauerkraut Effigy</value>
   </data>
   <data name="SauerkrautEffigyDescription" xml:space="preserve">
-    <value>Reduce cultist armor by {0}%</value>
+    <value>Reduces cultist armor by {0}%</value>
   </data>
   <data name="SealOfLivingFlesh" xml:space="preserve">
     <value>Seal of Living Flesh</value>
   </data>
   <data name="SealOfLivingFleshDescription" xml:space="preserve">
-    <value>+{0}HP on critical damage</value>
+    <value>+{0} HP on each critical hit</value>
   </data>
   <data name="SealOfWisdom" xml:space="preserve">
-    <value>Seal Of Wisdom</value>
+    <value>Seal of Wisdom</value>
   </data>
   <data name="SealOfWisdomDescription" xml:space="preserve">
-    <value>+{0}% more experience from battles</value>
+    <value>+{0}% experience after each battle</value>
   </data>
   <data name="ShieldOfChampion" xml:space="preserve">
-    <value>Champion’s Shield</value>
+    <value>Champion's Shield</value>
   </data>
   <data name="ShieldOfChampionDescription" xml:space="preserve">
-    <value>Provides +{0} armor against bosses.</value>
+    <value>+{0}% armor against bosses</value>
   </data>
   <data name="ShredArmor" xml:space="preserve">
-    <value>shred {0} armor</value>
+    <value>{0} armor shredded</value>
   </data>
   <data name="Skeleton" xml:space="preserve">
     <value>Skeleton</value>
@@ -623,7 +622,7 @@ I started rebuilding the village recently, but the surrounding area has become v
     <value>Spider Nest</value>
   </data>
   <data name="StealHp" xml:space="preserve">
-    <value>steal {0} HP</value>
+    <value>{0} HP stolen</value>
   </data>
   <data name="StepAndLevel" xml:space="preserve">
     <value>Steps: {0} | Lvl: {1}</value>
@@ -632,16 +631,16 @@ I started rebuilding the village recently, but the surrounding area has become v
     <value>Steps</value>
   </data>
   <data name="StopWatch" xml:space="preserve">
-    <value>StopWatch</value>
+    <value>Stopwatch</value>
   </data>
   <data name="StopWatchDescription" xml:space="preserve">
-    <value>Don't count one step every {0} steps</value>
+    <value>Does not count one step out of every {0}</value>
   </data>
   <data name="Strength" xml:space="preserve">
     <value>Strength</value>
   </data>
   <data name="StructureUnderAttack" xml:space="preserve">
-    <value>{0} is under attack! HP:{1}/{2}</value>
+    <value>{0} is under attack! HP: {1}/{2}</value>
   </data>
   <data name="Sunrise" xml:space="preserve">
     <value>Sunrise</value>
@@ -650,16 +649,16 @@ I started rebuilding the village recently, but the surrounding area has become v
     <value>Sunset</value>
   </data>
   <data name="TalismanOfPeace" xml:space="preserve">
-    <value>Talisman of peace</value>
+    <value>Talisman of Peace</value>
   </data>
   <data name="TalismanOfPeaceDescription" xml:space="preserve">
     <value>-{0} enemies each wave</value>
   </data>
   <data name="TalismanOfTheLastBreath" xml:space="preserve">
-    <value>Talisman Of The Last Breath‎</value>
+    <value>Talisman of the Last Breath</value>
   </data>
   <data name="TalismanOfTheLastBreathDescription" xml:space="preserve">
-    <value>Survive once per combat to fatal blow</value>
+    <value>Survive a fatal blow, once per battle</value>
   </data>
   <data name="TheCampIsAlreadyFullyRepair" xml:space="preserve">
     <value>The camp is already fully repaired.</value>
@@ -683,52 +682,52 @@ I started rebuilding the village recently, but the surrounding area has become v
     <value>The Juvenile Green Wyvern</value>
   </data>
   <data name="TheNightArrives" xml:space="preserve">
-    <value>The night arrives</value>
+    <value>Night falls. It is cold and dark. Something is watching you...</value>
   </data>
   <data name="TheSoulbound" xml:space="preserve">
-    <value>Dart, The Soulbound</value>
+    <value>Dart, the Soulbound</value>
   </data>
   <data name="TheSunRises" xml:space="preserve">
     <value>The sun rises</value>
   </data>
   <data name="TheSunSets" xml:space="preserve">
-    <value>The sun sets. Be aware of the night ...</value>
+    <value>The sun sets. Beware of the night...</value>
   </data>
   <data name="ThornBreastplate" xml:space="preserve">
     <value>Thorn Breastplate</value>
   </data>
   <data name="ThornBreastplateDescription" xml:space="preserve">
-    <value>Enemies take {0} damage if they hit you</value>
+    <value>Enemies take {0} damage when they hit you</value>
   </data>
   <data name="TrollMushroom" xml:space="preserve">
     <value>Troll's Mushroom</value>
   </data>
   <data name="TrollMushroomDescription" xml:space="preserve">
-    <value>Attack every 2 turns, +{0}% damage</value>
+    <value>Attacks every other turn, +{0}% damage</value>
   </data>
   <data name="UpgradedItemTo" xml:space="preserve">
-    <value>Upgraded {0} to value {1}</value>
+    <value>Item upgraded: {0} is now {1}</value>
   </data>
   <data name="Vision" xml:space="preserve">
     <value>Vision</value>
   </data>
   <data name="WatchtowerArcher" xml:space="preserve">
-    <value>Watchtower archer</value>
+    <value>Watchtower Archer</value>
   </data>
   <data name="Werewolf" xml:space="preserve">
     <value>Werewolf</value>
   </data>
   <data name="WhatElseCanIDo" xml:space="preserve">
-    <value>What else can I do ?</value>
+    <value>What else can I do?</value>
   </data>
   <data name="WhereAreWe" xml:space="preserve">
-    <value>Where are we ?</value>
+    <value>Where are we?</value>
   </data>
   <data name="WildBear" xml:space="preserve">
-    <value>Wild Bear</value>
+    <value>Wild Boar</value>
   </data>
   <data name="WildLittleBear" xml:space="preserve">
-    <value>Wild little bear</value>
+    <value>Young Wild Boar</value>
   </data>
   <data name="Wolf" xml:space="preserve">
     <value>Wolf</value>
@@ -737,31 +736,31 @@ I started rebuilding the village recently, but the surrounding area has become v
     <value>XP</value>
   </data>
   <data name="YannTheSilent" xml:space="preserve">
-    <value>Assassin : Yann The Silent</value>
+    <value>Assassin: Yann the Silent</value>
   </data>
   <data name="YouAlreadyOwnItemNotUpgradable" xml:space="preserve">
     <value>You already own {0}, not upgradable.</value>
   </data>
   <data name="YouAreUnderTrollMushroomEffect" xml:space="preserve">
-    <value>You are under troll mushroom effect. You cannot attack now.</value>
+    <value>You are under the effect of the troll mushroom. You cannot attack this turn.</value>
   </data>
   <data name="YouDealDamage" xml:space="preserve">
     <value>You deal {0} damage</value>
   </data>
   <data name="YouDefeatedAllBosses" xml:space="preserve">
-    <value>You defeated all bosses</value>
+    <value>You defeated all the bosses.</value>
   </data>
   <data name="YouDefeatedAllBossesThanksForPlaying" xml:space="preserve">
-    <value>You defeated all bosses. Now it's peaceful. Thanks for playing!</value>
+    <value>You defeated all the bosses. Peace has returned. Thanks for playing!</value>
   </data>
   <data name="YouDied" xml:space="preserve">
-    <value>You died ...</value>
+    <value>You died...</value>
   </data>
   <data name="YouDodgedTheEnemyAttack" xml:space="preserve">
     <value>You dodged the enemy's attack!</value>
   </data>
   <data name="YouDodgedTheEnemyAttackAndGainHp" xml:space="preserve">
-    <value>You dodged the enemy's attack and gain {0} HP !</value>
+    <value>You dodged the enemy's attack and recovered {0} HP!</value>
   </data>
   <data name="YouDoNotHaveEnoughGold" xml:space="preserve">
     <value>You do not have enough gold.</value>
@@ -770,13 +769,13 @@ I started rebuilding the village recently, but the surrounding area has become v
     <value>You found a treasure! Choose your bonus:</value>
   </data>
   <data name="YouHealWithYourRingOfEndurance" xml:space="preserve">
-    <value>You heal {0} HP with your ring of endurance.</value>
+    <value>Your ring of endurance restores {0} HP.</value>
   </data>
   <data name="YouLeveledUp" xml:space="preserve">
-    <value>You leveled up to level {0} !</value>
+    <value>You reached level {0}!</value>
   </data>
   <data name="YouSurvivedAFatalBlowWithYourTalisman" xml:space="preserve">
-    <value>Your talisman saved you from a fatal blow and teleported you back to camp.</value>
+    <value>Your talisman saved you from a fatal blow and teleported you away.</value>
   </data>
   <data name="TeleportedToBaseCamp" xml:space="preserve">
     <value>You teleport back to base camp.</value>
@@ -785,10 +784,10 @@ I started rebuilding the village recently, but the surrounding area has become v
     <value>You talked with {0}.</value>
   </data>
   <data name="YouWereAttackedAndDefeatedYourEnemy" xml:space="preserve">
-    <value>You were attacked and you defeated your enemy !</value>
+    <value>You were attacked and you defeated your enemy!</value>
   </data>
   <data name="YouWereKilledBy" xml:space="preserve">
-    <value>You were killed by {0} (lvl {1}).</value>
+    <value>You were killed by {0} (lvl. {1}).</value>
   </data>
   <data name="Zealot" xml:space="preserve">
     <value>Blood Zealot</value>
@@ -797,37 +796,37 @@ I started rebuilding the village recently, but the surrounding area has become v
     <value>Zombie</value>
   </data>
   <data name="IchemIntro1" xml:space="preserve">
-    <value>Greetings, wanderer. Care to buy a boon for {0} gold?</value>
+    <value>Greetings, wanderer. Would you like one of these chests I found outside? It's only {0} gold.</value>
   </data>
   <data name="IchemIntro2" xml:space="preserve">
-    <value>Back again, wanderer ? Care to buy a boon for {0} gold?</value>
+    <value>Back again? Would you like one of these chests I found outside? It's only {0} gold.</value>
   </data>
   <data name="BuyBoonForGold" xml:space="preserve">
-    <value>Buy a boon ({0} gold)</value>
+    <value>Buy a chest ({0} gold)</value>
   </data>
   <data name="Purchased" xml:space="preserve">
     <value>Purchased</value>
   </data>
   <data name="ChestPriceHasIncreased" xml:space="preserve">
-    <value>Chest price has increased.</value>
+    <value>The price of chests has increased.</value>
   </data>
   <data name="Back" xml:space="preserve">
     <value>Back</value>
   </data>
   <data name="IchemIntroPurchase1" xml:space="preserve">
-    <value>Thank you for your purchase. Another chest? It's [gold]{0} or[/].</value>
+    <value>Thank you for your purchase. Another chest? It's [gold]{0} gold[/].</value>
   </data>
   <data name="PileOfZombieCorpses" xml:space="preserve">
-    <value>Pile of zombie corpses</value>
+    <value>Pile of Zombie Corpses</value>
   </data>
   <data name="RatsNest" xml:space="preserve">
     <value>Rats Nest</value>
   </data>
   <data name="YoungPriest" xml:space="preserve">
-    <value>Young Priest Of The Fresh Meat Cult</value>
+    <value>Young Priest of the Fresh Meat Cult</value>
   </data>
   <data name="HellStele" xml:space="preserve">
-    <value>Hell stele</value>
+    <value>Hell Stele</value>
   </data>
   <data name="OutlawSentinel" xml:space="preserve">
     <value>Outlaw Sentinel</value>
@@ -887,7 +886,7 @@ I started rebuilding the village recently, but the surrounding area has become v
     <value>Hire a Oneheim guard ({0} gold)</value>
   </data>
   <data name="HireOneheimSquad" xml:space="preserve">
-    <value>Hire a Oneheim squad (3) ({0} gold)</value>
+    <value>Hire 3 Oneheim guards ({0} gold)</value>
   </data>
   <data name="HiredOneheimGuard" xml:space="preserve">
     <value>Hired 1 Oneheim guard. He will circle the camp and strike nearby foes.</value>
@@ -974,7 +973,16 @@ I started rebuilding the village recently, but the surrounding area has become v
     <value>Bring me coin and something worth improving.</value>
   </data>
   <data name="YlvaUpgradedItem" xml:space="preserve">
-    <value>{0} is now improved to {1}.</value>
+    <value>Item upgraded: {0} is now {1}.</value>
+  </data>
+  <data name="LeaderboardTitle" xml:space="preserve">
+    <value>Leaderboard - Top 10</value>
+  </data>
+  <data name="NoScoreYet" xml:space="preserve">
+    <value>No score yet.</value>
+  </data>
+  <data name="LeaderboardLine" xml:space="preserve">
+    <value>{0} steps | {1} | atk {2} / def {3} / spd {4} / lvl {5}</value>
   </data>
   <!-- quests -->
   <data name="Vampire" xml:space="preserve">
@@ -1047,7 +1055,7 @@ I started rebuilding the village recently, but the surrounding area has become v
     <value>New quest! The objective is shown under the map.</value>
   </data>
   <data name="QuestGiverWaiting" xml:space="preserve">
-    <value>{0} is waiting for you ({1})</value>
+    <value>{0} is waiting for you</value>
   </data>
   <data name="QuestDefeatBoss" xml:space="preserve">
     <value>Defeat {0} ({1})</value>
@@ -1142,7 +1150,7 @@ I started rebuilding the village recently, but the surrounding area has become v
     <value>+ Friend of the wild beasts
 + 20% more strength and speed at night
 + 1 more vision at night
-- 20% less strength and speed at day
+- 20% strength and speed during the day
 - The camp is closed to you at night</value>
   </data>
   <data name="WildJoin" xml:space="preserve">
@@ -1173,7 +1181,7 @@ I started rebuilding the village recently, but the surrounding area has become v
     <value>You look like someone who does not like rules. Our gang is always recruiting: 2000 gold to get in, and then you take the chief's place. By force, of course.</value>
   </data>
   <data name="QuestOutlawsPay" xml:space="preserve">
-    <value>Bring {0} gold to Corvin ({1})</value>
+    <value>Bring {0} gold to Corvin</value>
   </data>
   <data name="CorvinAsksForGold" xml:space="preserve">
     <value>So, do you have my {0} gold?</value>
@@ -1188,7 +1196,7 @@ I started rebuilding the village recently, but the surrounding area has become v
     <value>+ Friend of the outlaws
 + 20% more gold found
 + 3 guards escort you, the fallen ones are replaced at dawn
-- The camp is closed to you at day</value>
+- The camp is closed to you during the day</value>
   </data>
   <data name="OutlawsJoin" xml:space="preserve">
     <value>I am the chief now.</value>
@@ -1324,10 +1332,10 @@ I started rebuilding the village recently, but the surrounding area has become v
     <value>I hunt vampires, and their lord is hiding nearby. His kin hold a woman prisoner in their lair. Find her, but do not free her: come back to see me first. I have a plan.</value>
   </data>
   <data name="QuestVampireFindPrisoner" xml:space="preserve">
-    <value>Find the prisoner of the vampires ({0})</value>
+    <value>Find the prisoner of the vampires</value>
   </data>
   <data name="QuestVampireReturn" xml:space="preserve">
-    <value>Go back to Halvar ({0})</value>
+    <value>Go back to Halvar</value>
   </data>
   <data name="QuestVampireBait" xml:space="preserve">
     <value>Leave the bait at the marked spot ({0})</value>
@@ -1373,7 +1381,7 @@ I started rebuilding the village recently, but the surrounding area has become v
 + 1% on strength, armor and speed for each percent of life above 75%
 + Fresh corpses restore 5% of your life
 - The camp is closed to you at night
-- You lose 2% of your life at each step at day</value>
+- You lose 2% of your life at each step during the day</value>
   </data>
   <data name="VampireJoin" xml:space="preserve">
     <value>Drink his blood.</value>

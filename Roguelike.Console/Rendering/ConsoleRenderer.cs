@@ -330,13 +330,13 @@ public sealed class ConsoleRenderer : IRenderer
 
         Console.Clear();
         Console.ForegroundColor = ConsoleColor.Yellow;
-        Console.WriteLine("Leaderboard - Top 10");
+        Console.WriteLine(Messages.Get("LeaderboardTitle"));
         Console.ResetColor();
         Console.WriteLine();
 
         if (scoresToRender.Count == 0)
         {
-            Console.WriteLine("No score yet.");
+            Console.WriteLine(Messages.Get("NoScoreYet"));
             return;
         }
 
@@ -344,8 +344,8 @@ public sealed class ConsoleRenderer : IRenderer
         {
             var score = scoresToRender[i];
             var date = score.DateUtc.ToLocalTime().ToString("yyyy-MM-dd");
-            var line = $"{i + 1,2}. {score.Steps,5} steps | {date} | " +
-                $"atk {score.Attack} / def {score.Defense} / spd {score.Speed} / lvl {score.Level}";
+            var line = $"{i + 1,2}. " + Messages.Format("LeaderboardLine",
+                $"{score.Steps,5}", date, score.Attack, score.Defense, score.Speed, score.Level);
 
             if (highlightedIndex.HasValue && highlightedIndex.Value == i)
             {

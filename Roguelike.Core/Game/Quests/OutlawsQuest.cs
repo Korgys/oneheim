@@ -14,7 +14,7 @@ public class OutlawsQuest : Quest
     public OutlawsQuest() : base(EnemyType.Outlaws, NpcId.Corvin) { }
 
     protected override string DescribeStage(LevelManager level) => Stage == 1
-        ? Messages.Format("QuestOutlawsPay", EntranceFee, level.Quests.DirectionToNpc(GiverId))
+        ? Messages.Format("QuestOutlawsPay", EntranceFee)
         : Messages.Get("QuestBossComing");
 
     protected override void OnStageStarted(LevelManager level)
