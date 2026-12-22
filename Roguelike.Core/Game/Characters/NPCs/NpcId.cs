@@ -7,5 +7,14 @@ public enum NpcId
     Eber,
     Omana,
     Urd,
-    Ylva
+    Ylva,
+    // Quest givers
+    Morvane,
+    Siv,
+    Corvin,
+    Malek,
+    Vezrith,
+    Halvar,
+    // Freed prisoner of the vampires
+    Elena
 }

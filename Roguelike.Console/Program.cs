@@ -19,6 +19,5 @@ var engine = new GameEngine(
 engine.Run();
 
 // TODO: implement menu system
-// TODO: implement quest system
 
 // TODO: new npc : ḃ (give gold is specific enemy is dead, is at the west-south)

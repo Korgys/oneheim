@@ -34,9 +34,9 @@ public sealed class ConsoleCombatRenderer : ICombatRenderer
         Console.WriteLine();
         Console.WriteLine($"HP: {playerHP}".PadRight(colWidth) + $"HP: {enemyHP}".PadLeft(colWidth));
 
-        PrintStat(Messages.Strength, player.Strength, enemy.Strength, colWidth);
-        PrintStat(Messages.Armor, player.Armor, enemy.Armor, colWidth);
-        PrintStat(Messages.Speed, player.Speed, enemy.Speed, colWidth);
+        PrintStat(Messages.Strength, player.EffectiveStrength, enemy.Strength, colWidth);
+        PrintStat(Messages.Armor, player.EffectiveArmor, enemy.Armor, colWidth);
+        PrintStat(Messages.Speed, player.EffectiveSpeed, enemy.Speed, colWidth);
 
         Console.WriteLine();
         foreach (var line in logLines)

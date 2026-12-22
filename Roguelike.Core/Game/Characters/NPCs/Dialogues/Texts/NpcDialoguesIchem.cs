@@ -3,6 +3,7 @@ using Roguelike.Core.Game.Abstractions;
 using Roguelike.Core.Game.Collectables;
 using Roguelike.Core.Game.Collectables.Items;
 using Roguelike.Core.Game.Levels;
+using Roguelike.Core.Game.Quests;
 using Roguelike.Core.Properties.i18n;
 
 namespace Roguelike.Core.Game.Characters.NPCs.Dialogues.Texts;
@@ -81,6 +82,20 @@ public static partial class NpcDialogues
             Label = Messages.Goodbye,
             Next = null
         });
+
+        // Cultist quest: lure the merchant to the altar
+        if (level.Quests.Find<CultistsQuest>()?.CanEscort(npc) == true)
+        {
+            mainMenu.Options.Insert(2, new DialogueOption
+            {
+                Label = Messages.Get("AskMerchantToFollow"),
+                Action = () =>
+                {
+                    npc.IsFollowingPlayer = true;
+                    return Messages.Get("MerchantFollows");
+                }
+            });
+        }
 
         npc.Root = mainMenu;
     }

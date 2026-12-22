@@ -12,5 +12,7 @@ public enum EnemyType
     Wild,
     Outlaws,
     Cultist,
-    Demon
+    Demon,
+    Vampire, // Only appears with the vampire quest
+    Human    // Guards and hunters sent by the quests
 }

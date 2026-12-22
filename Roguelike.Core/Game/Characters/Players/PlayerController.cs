@@ -1,9 +1,11 @@
 ﻿using Roguelike.Core.Configuration;
 using Roguelike.Core.Game.Abstractions;
+using Roguelike.Core.Game.Characters.Enemies;
 using Roguelike.Core.Game.Characters.Enemies.Bosses;
 using Roguelike.Core.Game.Collectables;
 using Roguelike.Core.Game.Collectables.Items;
 using Roguelike.Core.Game.Levels;
+using Roguelike.Core.Game.Quests;
 using Roguelike.Core.Game.Systems.Logics;
 using Roguelike.Core.Properties.i18n;
 
@@ -19,6 +21,7 @@ namespace Roguelike.Core.Game.Characters.Players
         private readonly IInventoryUI _inventoryUi;
 
         private bool _stopWatchUsed = false;
+        private string _friendMessage = string.Empty;
 
         public bool HasUsedKey { get; private set; } = false;
         public bool HasMovedThisTurn { get; private set; } = false;
@@ -52,73 +55,85 @@ namespace Roguelike.Core.Game.Characters.Players
                 return;
             }
 
-            bool playerMoved = false;
-            bool keyRecognized = false;
+            // Ignore unknown keys and keep waiting
+            while (!ProcessKey(Console.ReadKey(true).Key.ToString().ToUpperInvariant())) { }
+        }
 
-            while (!keyRecognized)
+        /// <summary>
+        /// Play one turn from a key. Returns false when the key is unknown.
+        /// </summary>
+        public bool ProcessKey(string key)
+        {
+            bool playerMoved;
+            _friendMessage = string.Empty;
+
+            var player = _level.Player;
+            var grid = _level.Grid;
+
+            int newX = player.X;
+            int newY = player.Y;
+
+            if (key == _settings.Controls.MoveUp) newY--;
+            else if (key == _settings.Controls.MoveDown) newY++;
+            else if (key == _settings.Controls.MoveLeft) newX--;
+            else if (key == _settings.Controls.MoveRight) newX++;
+            else if (key == _settings.Controls.Exit)
             {
-                var key = Console.ReadKey(true).Key.ToString().ToUpperInvariant();
-                var player = _level.Player;
-                var grid = _level.Grid;
-
-                int newX = player.X;
-                int newY = player.Y;
-
-                if (key == _settings.Controls.MoveUp) newY--;
-                else if (key == _settings.Controls.MoveDown) newY++;
-                else if (key == _settings.Controls.MoveLeft) newX--;
-                else if (key == _settings.Controls.MoveRight) newX++;
-                else if (key == _settings.Controls.Exit)
-                {
-                    IsGameEnded = true;
-                    return;
-                }
-                else
-                {
+                IsGameEnded = true;
+                return true;
+            }
+            else
+            {
 #if DEBUG
-                    if (key == "M")
-                    {
-                        player.Armor = 200;
-                        player.Strength = 200;
-                        player.Speed = 200;
-                        player.Gold = 2000;
-                        player.MaxLifePoint = 100;
-                        player.LifePoint = player.MaxLifePoint;
-                        player.Vision = 7;
-                    }
+                if (key == "M")
+                {
+                    player.Armor = 200;
+                    player.Strength = 200;
+                    player.Speed = 200;
+                    player.Gold = 2000;
+                    player.MaxLifePoint = 100;
+                    player.LifePoint = player.MaxLifePoint;
+                    player.Vision = 7;
+                }
 #endif
-                    continue; // unrecognized key, keep waiting
-                }
+                return false; // unrecognized key
+            }
 
-                // NPC interaction (do not enter tile; trigger dialogue instead)
-                var npc = _level.Npcs.FirstOrDefault(n => n.X == newX && n.Y == newY);
-                if (npc != null)
-                {
-                    NpcDialogManager.StartDialogue(npc, _level, _settings, _dialogueUi, _treasurePicker, _inventoryUi);
-                    GameMessage = string.Format(Messages.YouTalkedWith, npc.Name);
-                    keyRecognized = true;
-                    continue;
-                }
+            // NPC interaction (do not enter tile; trigger dialogue instead)
+            var npc = _level.Npcs.FirstOrDefault(n => !n.IsFollowingPlayer && n.X == newX && n.Y == newY);
+            if (npc != null)
+            {
+                NpcDialogManager.StartDialogue(npc, _level, _settings, _dialogueUi, _treasurePicker, _inventoryUi);
+                GameMessage = string.Format(Messages.YouTalkedWith, npc.Name);
+                return EndTurnWithoutMoving();
+            }
 
-                // Ally/mercenary interaction (currently just a message)
-                if (_level.Mercenaries.Any(m => m.X == newX && m.Y == newY))
-                {
-                    var ally = _level.Mercenaries.First(m => m.X == newX && m.Y == newY);
-                    GameMessage = string.Format(Messages.YouTalkedWith, ally.Name);
-                    keyRecognized = true;
-                    continue;
-                }
+            // Friends and companions: exchange a few words and swap places, so that they never block the way
+            playerMoved = TrySwapWithFriend(newX, newY);
 
-                // Movement
-                if (CanMoveTo(newX, newY, allowMoveOnTreasure: true, allowMoveOnEnemy: true, allowMoveOnNpc: false))
-                {
-                    grid[player.Y, player.X] = ' ';
-                    player.X = newX;
-                    player.Y = newY;
-                    playerMoved = true;
-                }
+            // Ally/mercenary interaction (currently just a message)
+            if (!playerMoved && _level.Mercenaries.Any(m => m.X == newX && m.Y == newY))
+            {
+                var ally = _level.Mercenaries.First(m => m.X == newX && m.Y == newY);
+                GameMessage = string.Format(Messages.YouTalkedWith, ally.Name);
+                return EndTurnWithoutMoving();
+            }
 
-                keyRecognized = true;
+            // Some factions are not welcome in the camp
+            if (_level.IsCampClosedToPlayerAt(newX, newY))
+            {
+                GameMessage = Messages.Get("CampRefusesYou");
+                return EndTurnWithoutMoving();
+            }
+
+            // Movement
+            if (!playerMoved && CanMoveTo(newX, newY, allowMoveOnTreasure: true, allowMoveOnEnemy: true, allowMoveOnNpc: false))
+            {
+                grid[player.Y, player.X] = ' ';
+                _level.MoveFollowersTo(player.X, player.Y);
+                player.X = newX;
+                player.Y = newY;
+                playerMoved = true;
             }
 
             bool insideStructure = _level.Structures.Any(s => s.IsInterior(_level.Player.X, _level.Player.Y));
@@ -128,7 +143,7 @@ namespace Roguelike.Core.Game.Characters.Players
 
             if (playerMoved)
             {
-                GameMessage = string.Empty;
+                GameMessage = _friendMessage;
 
                 bool lootedChest = CheckTreasureUnderPlayer(); // may set GameMessage
                 bool foughtEnemy = CheckEnemyUnderPlayer();     // may set GameMessage
@@ -143,7 +158,7 @@ namespace Roguelike.Core.Game.Characters.Players
                         if (!_stopWatchUsed)
                         {
                             _stopWatchUsed = true;
-                            return; // skip step increment this turn
+                            return true; // skip step increment this turn
                         }
                         else
                         {
@@ -154,6 +169,41 @@ namespace Roguelike.Core.Game.Characters.Players
                     _level.Player.Steps++;
                 }
             }
+
+            return true;
+        }
+
+        private bool EndTurnWithoutMoving()
+        {
+            HasUsedKey = true;
+            HasMovedThisTurn = false;
+            return true;
+        }
+
+        private bool TrySwapWithFriend(int x, int y)
+        {
+            Character? friend = FindFriendAt(x, y);
+            if (friend == null || _level.IsCampClosedToPlayerAt(x, y)) return false;
+
+            if (friend is Enemy monster)
+                _friendMessage = $"{monster.Name}: {FactionLines.PickFriendLine(monster.Category)}";
+
+            var player = _level.Player;
+            _level.MoveFollowersTo(player.X, player.Y);
+            friend.X = player.X;
+            friend.Y = player.Y;
+            player.X = x;
+            player.Y = y;
+            return true;
+        }
+
+        private Character? FindFriendAt(int x, int y)
+        {
+            bool IsHere(Character c) => c.X == x && c.Y == y;
+
+            return (Character?)_level.Npcs.FirstOrDefault(n => n.IsFollowingPlayer && IsHere(n))
+                ?? (Character?)_level.Mercenaries.FirstOrDefault(m => m.IsCompanion && IsHere(m))
+                ?? _level.Enemies.FirstOrDefault(e => _level.IsFriendly(e) && IsHere(e));
         }
 
         private bool CheckTreasureUnderPlayer()
@@ -169,8 +219,7 @@ namespace Roguelike.Core.Game.Characters.Players
             GameMessage = TreasureSelector.ApplyBonus(selected, player, _settings, _inventoryUi, _level);
             if (_level.DayCycle == DayCycle.Night && !_level.Structures.Any(s => s.IsInterior(player.X, player.Y)))
             {
-                const int nightGoldBonus = 5;
-                player.Gold += nightGoldBonus;
+                int nightGoldBonus = player.GainGold(5);
                 GameMessage = $"{GameMessage}\n{string.Format(Messages.Get("NightTreasureBonus"), nightGoldBonus)}";
             }
 

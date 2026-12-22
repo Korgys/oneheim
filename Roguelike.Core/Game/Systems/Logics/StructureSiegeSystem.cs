@@ -32,7 +32,7 @@ public sealed class StructureSiegeSystem : ITurnSystem
         var walls = structure.WallTiles().ToArray();
         foreach (var e in level.Enemies)
         {
-            if (structure.IsInterior(e.X, e.Y)) continue;
+            if (structure.IsInterior(e.X, e.Y) || !level.IsThreatForCamp(e)) continue;
             if (IsAdjacentToAnyWall((e.X, e.Y), walls))
                 _lastAttackers.Add(e);
         }

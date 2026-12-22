@@ -7,6 +7,7 @@ using Roguelike.Core.Game.Characters.NPCs.Allies;
 using Roguelike.Core.Game.Characters.Players;
 using Roguelike.Core.Game.Collectables;
 using Roguelike.Core.Game.Levels;
+using Roguelike.Core.Game.Quests;
 using Roguelike.Core.Game.Structures;
 using Roguelike.Core.Game.Systems.Logics;
 using System.Collections.Generic;
@@ -29,6 +30,11 @@ public sealed class GameStateView
     public IReadOnlyList<Mercenary> Mercenaries { get; }
     public IReadOnlyList<Treasure> Treasures { get; }
     public IReadOnlyList<Structure> Structures { get; }
+
+    // Quests
+    public IReadOnlyList<QuestPoint> QuestPoints { get; init; } = [];
+    public IReadOnlyList<Corpse> Corpses { get; init; } = [];
+    public IReadOnlyList<string> Objectives { get; init; } = [];
 
     // UI flags
     public string? CurrentMessage { get; }
@@ -105,6 +111,11 @@ public sealed class GameStateView
             level.StepsForFullCycle > 0
                 ? (double)(level.Player.Steps % level.StepsForFullCycle) / level.StepsForFullCycle
                 : 0.0
-        );
+        )
+        {
+            QuestPoints = level.QuestPoints.ToList(),
+            Corpses = level.Corpses.ToList(),
+            Objectives = level.Quests.GetObjectives()
+        };
     }
 }

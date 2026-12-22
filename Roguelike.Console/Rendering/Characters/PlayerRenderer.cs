@@ -15,10 +15,10 @@ public static class PlayerRenderer
         // Example: HP: 8/12 | Str: 6 | Armor: 3 | Speed: 2 | Vision: 5 | Lvl: 3 | XP: 120 | Gold: 87 | Steps: 241
         Console.WriteLine(
             $"{Messages.HP}: {player.LifePoint}/{player.MaxLifePoint} | " +
-            $"{Messages.Strength ?? "Strength"}: {player.Strength} | " +
-            $"{Messages.Armor ?? "Armor"}: {player.Armor} | " +
-            $"{Messages.Speed ?? "Speed"}: {player.Speed} | " +
-            $"{Messages.Vision ?? "Vision"}: {player.Vision} | " +
+            $"{Messages.Strength ?? "Strength"}: {player.EffectiveStrength} | " +
+            $"{Messages.Armor ?? "Armor"}: {player.EffectiveArmor} | " +
+            $"{Messages.Speed ?? "Speed"}: {player.EffectiveSpeed} | " +
+            $"{Messages.Vision ?? "Vision"}: {player.EffectiveVision} | " +
             $"{Messages.Level ?? "Level"}: {player.Level} | " +
             $"{Messages.XP ?? "XP"}: {player.XP} | " +
             $"{Messages.Gold ?? "Gold"}: {player.Gold} | " +
@@ -53,10 +53,10 @@ public static class PlayerRenderer
                           $"{Messages.XP ?? "XP"}: {player.XP} | " +
                           $"{Messages.Gold ?? "Gold"}: {player.Gold}");
 
-        Console.WriteLine($"{Messages.Strength ?? "Strength"}: {player.Strength} | " +
-                          $"{Messages.Armor ?? "Armor"}: {player.Armor} | " +
-                          $"{Messages.Speed ?? "Speed"}: {player.Speed} | " +
-                          $"{Messages.Vision ?? "Vision"}: {player.Vision} | " +
+        Console.WriteLine($"{Messages.Strength ?? "Strength"}: {player.EffectiveStrength} | " +
+                          $"{Messages.Armor ?? "Armor"}: {player.EffectiveArmor} | " +
+                          $"{Messages.Speed ?? "Speed"}: {player.EffectiveSpeed} | " +
+                          $"{Messages.Vision ?? "Vision"}: {player.EffectiveVision} | " +
                           $"{Messages.Steps ?? "Steps"}: {player.Steps}");
 
         // Inventory (short list)
@@ -76,10 +76,10 @@ public static class PlayerRenderer
         Console.WriteLine();
 
         Console.Write($"{Messages.HP}: {player.LifePoint}/{player.MaxLifePoint} ");
-        Console.Write($"| {Messages.Strength ?? "Strength"}: {player.Strength} ");
-        Console.Write($"| {Messages.Armor ?? "Armor"}: {player.Armor} ");
-        Console.Write($"| {Messages.Speed ?? "Speed"}: {player.Speed} ");
-        Console.Write($"| {Messages.Vision ?? "Vision"}: {player.Vision}");
+        Console.Write($"| {Messages.Strength ?? "Strength"}: {player.EffectiveStrength} ");
+        Console.Write($"| {Messages.Armor ?? "Armor"}: {player.EffectiveArmor} ");
+        Console.Write($"| {Messages.Speed ?? "Speed"}: {player.EffectiveSpeed} ");
+        Console.Write($"| {Messages.Vision ?? "Vision"}: {player.EffectiveVision}");
         Console.WriteLine();
 
         // Inventory (full)

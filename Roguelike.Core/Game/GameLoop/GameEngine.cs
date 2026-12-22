@@ -2,6 +2,7 @@
 using Roguelike.Core.Game.Abstractions;
 using Roguelike.Core.Game.Characters.Enemies;
 using Roguelike.Core.Game.Characters.Players;
+using Roguelike.Core.Game.Collectables;
 using Roguelike.Core.Game.Levels;
 using Roguelike.Core.Game.Systems;
 using Roguelike.Core.Game.Systems.Logics;
@@ -38,6 +39,7 @@ public sealed class GameEngine
         _settings = settings;
 
         _level = new LevelManager(settings);
+        _level.Quests.ItemGiver = item => TreasureSelector.TryAddItem(_level.Player, item, settings, inventoryUI);
         _playerController = new PlayerController(_level, settings, combatRenderer, dialogueRenderer, treasurePicker, inventoryUI);
         _difficultyManager = new DifficultyManager(settings.Difficulty);
 
@@ -48,6 +50,8 @@ public sealed class GameEngine
         _runner.Register(new NpcSpawnSystem());
         _runner.Register(new DayAndNightSystem());
         _runner.Register(new MercenaryPatrolSystem());
+        _runner.Register(new QuestSystem(dialogueRenderer));
+        _runner.Register(new FactionSystem()); // after the quests: joining a faction may expel the player from the camp
 
         _enemyManager = new EnemyManager(_level, siegeSystem, combatRenderer);
     }

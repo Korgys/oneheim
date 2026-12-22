@@ -4,6 +4,8 @@ namespace Roguelike.Core.Game.Characters.NPCs;
 
 public static class NpcFactory
 {
+    public static string GetName(NpcId id) => Messages.Get(id.ToString());
+
     public static Npc CreateNpc(NpcId id, int x, int y)
     {
         return id switch
@@ -86,7 +88,39 @@ public static class NpcFactory
                 X = x,
                 Y = y
             },
+            NpcId.Morvane => CreateQuestGiver(id, 'ö', x, y),
+            NpcId.Siv => CreateQuestGiver(id, 'ï', x, y),
+            NpcId.Corvin => CreateQuestGiver(id, 'ò', x, y),
+            NpcId.Malek => CreateQuestGiver(id, 'ä', x, y),
+            NpcId.Vezrith => CreateQuestGiver(id, 'ë', x, y),
+            NpcId.Halvar => CreateQuestGiver(id, 'å', x, y),
+            NpcId.Elena => new Npc
+            {
+                Id = id,
+                Name = GetName(id),
+                Character = 'è',
+                MaxLifePoint = 500,
+                LifePoint = 500,
+                Armor = 40,
+                Strength = 20,
+                Speed = 50,
+                X = x,
+                Y = y
+            },
             _ => throw new ArgumentException(Messages.Get("UnknownNpcType"))
         };
     }
+
+    /// <summary>Quest givers wait outside the camp, so the enemies leave them alone.</summary>
+    private static Npc CreateQuestGiver(NpcId id, char character, int x, int y) => new()
+    {
+        Id = id,
+        Name = GetName(id),
+        Character = character,
+        MaxLifePoint = 500,
+        LifePoint = 500,
+        IsProtected = true,
+        X = x,
+        Y = y
+    };
 }

@@ -84,9 +84,11 @@ public sealed class EnemyManager
             if (_level.DayCycle == DayCycle.Night && steps > 0)
                 steps++;
 
+            bool isFriendly = _level.IsFriendly(enemy);
+
             for (int s = 0; s < steps; s++)
             {
-                bool inRange =
+                bool inRange = !isFriendly &&
                     Math.Abs(enemy.X - player.X) <= Math.Max(enemy.Vision - visionReduction, 1) &&
                     Math.Abs(enemy.Y - player.Y) <= Math.Max(enemy.Vision - visionReduction, 1);
 
@@ -100,8 +102,8 @@ public sealed class EnemyManager
                 else
                 {
                     // Check if adjacent to npc
-                    var npc = _level.Npcs.FirstOrDefault(m => Math.Abs(m.X - enemy.X) + Math.Abs(m.Y - enemy.Y) == 1);
-                    if (npc != null)
+                    var npc = _level.Npcs.FirstOrDefault(m => !m.IsProtected && Math.Abs(m.X - enemy.X) + Math.Abs(m.Y - enemy.Y) == 1);
+                    if (npc != null && !isFriendly && enemy.Category != EnemyType.Human)
                     {
                         // Attack npc
                         npc.TakeDamage(enemy.Strength);
@@ -169,7 +171,7 @@ public sealed class EnemyManager
         // engage if bumping the player
         if (nx == _level.Player.X && ny == _level.Player.Y)
         {
-            combatQueue.Add(enemy);
+            if (!_level.IsFriendly(enemy)) combatQueue.Add(enemy);
             return false;
         }
 

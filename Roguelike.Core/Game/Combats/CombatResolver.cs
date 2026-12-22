@@ -27,6 +27,8 @@ public sealed class CombatResolver
 
         var critResult = ApplyCriticalEffects(attacker, defender, damage);
         damage = critResult.Damage;
+        if (attacker is Player attackingPlayer) damage = attackingPlayer.IncreaseDamageDealt(damage, defender);
+        if (defender is Player defendingPlayer) damage = defendingPlayer.ReduceDamageTaken(damage);
         bool isCrit = critResult.IsCritical;
         int armorShred = critResult.ArmorShred;
         int lifeStolen = critResult.LifeStolen;
@@ -86,7 +88,7 @@ public sealed class CombatResolver
 
     private static int ComputeBaseDamage(Character attacker, Character defender, Item? trollMushroom)
     {
-        int baseDamage = Math.Max(0, attacker.Strength - defender.Armor);
+        int baseDamage = Math.Max(0, attacker.EffectiveStrength - defender.EffectiveArmor);
 
         if (trollMushroom == null)
         {
@@ -103,7 +105,7 @@ public sealed class CombatResolver
         Character defender,
         int damage)
     {
-        if (attacker.Strength <= defender.Strength)
+        if (attacker.EffectiveStrength <= defender.EffectiveStrength)
         {
             return (damage, false, 0, 0);
         }
@@ -207,7 +209,7 @@ public sealed class CombatResolver
     /// </summary>
     private bool TryDodge(Character attacker, Character defender, out double chance)
     {
-        int speedDiff = defender.Speed - attacker.Speed;
+        int speedDiff = defender.EffectiveSpeed - attacker.EffectiveSpeed;
         if (speedDiff <= 0)
         {
             chance = 0;

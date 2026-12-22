@@ -22,6 +22,7 @@ public sealed class ArminService
     private Structure? BaseCamp => _level.Structures.FirstOrDefault(s => s.Name == Messages.BaseCamp);
 
     public bool CanHealNow =>
+        Player.CanBeHealedByNpcs &&
         Player.LifePoint < Player.MaxLifePoint &&
         HealAmount > 0;
 
@@ -36,6 +37,7 @@ public sealed class ArminService
     public int HealCost => HealAmount * Math.Max(1, Player.Steps / 300);
     public string HealAction()
     {
+        if (!Player.CanBeHealedByNpcs) return Messages.Get("UndeadCannotBeHealed");
         if (Player.LifePoint >= Player.MaxLifePoint) return Messages.AlreadyFullHealth;
         if (!CanHealNow) return Messages.NotEnoughGold;
 
@@ -49,8 +51,9 @@ public sealed class ArminService
         int healed = Player.LifePoint - before;
         return string.Format(Messages.HealedHpForGold, healed, cost);
     }
-    public string HealPitchText() =>
-        Player.LifePoint != Player.MaxLifePoint
+    public string HealPitchText() => !Player.CanBeHealedByNpcs
+        ? Messages.Get("UndeadCannotBeHealed")
+        : Player.LifePoint != Player.MaxLifePoint
             ? string.Format(Messages.ArminHealPitch, HealCost, HealAmount)
             : Messages.ArminHealPitchPlayerFullLife;
 
@@ -102,7 +105,7 @@ public sealed class ArminService
         var hub = new DialogueNode { Text = () => Messages.WhatElseCanIDo };
 
         var healNode = new DialogueNode { Text = HealPitchText };
-        if (Player.LifePoint != Player.MaxLifePoint)
+        if (Player.CanBeHealedByNpcs && Player.LifePoint != Player.MaxLifePoint)
         {
             healNode.Options.Add(new DialogueOption
             {
