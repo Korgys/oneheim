@@ -10,6 +10,8 @@ public class Mercenary : Character
     public int StepsPerTurn { get; set; } = 1;
     public bool IsCompanion { get; set; } = false; // follows the player instead of guarding the camp
 
+    public bool PatrolsClockwise { get; set; } = true; // around the camp
+
     public static Mercenary Create(int x, int y, int playerLevel)
     {
         return new Mercenary

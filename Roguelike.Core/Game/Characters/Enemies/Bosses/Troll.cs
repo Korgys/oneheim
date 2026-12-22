@@ -21,7 +21,7 @@ public class Troll : Boss
                 Id = ItemId.TrollMushroom,
                 Name = Messages.TrollMushroom,
                 Effect = Messages.TrollMushroomDescription,
-                Value = 150
+                Value = 50
             },
             new Item
             {

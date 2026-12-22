@@ -31,10 +31,11 @@ public sealed class ArminService
         get
         {
             int missing = Math.Max(0, Player.MaxLifePoint - Player.LifePoint);
-            return Math.Min(Player.Gold, missing);
+            return Math.Min(Player.Gold / HealUnitPrice, missing);
         }
     }
-    public int HealCost => HealAmount * Math.Max(1, Player.Steps / 300);
+    public int HealCost => HealAmount * HealUnitPrice;
+    private int HealUnitPrice => Math.Max(1, Player.Steps / 300); // gold per HP
     public string HealAction()
     {
         if (!Player.CanBeHealedByNpcs) return Messages.Get("UndeadCannotBeHealed");
@@ -68,7 +69,7 @@ public sealed class ArminService
     public string RepairAction()
     {
         if (BaseCamp is null) return Messages.NoCampToRepair;
-        if (BaseCamp.Hp >= BaseCamp.MaxHp) return Messages.NoCampToRepair;
+        if (BaseCamp.Hp >= BaseCamp.MaxHp) return Messages.CampAlreadyRepair;
         if (!CanRepairNow) return Messages.NotEnoughGold;
 
         int cost = RepairCost;

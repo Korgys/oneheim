@@ -148,7 +148,7 @@ Règles de génération :
 - La vision est moins susceptible d'être proposée quand la vision du joueur est déjà élevée.
 - Si une statistique domine fortement, le système peut favoriser un bonus dans cette statistique.
 - Les valeurs augmentent avec la progression en pas.
-- Les objets sont tirés dans un pool de 9 objets, en évitant certains objets spécifiques aux familles d'ennemis présentes.
+- Les objets sont tirés dans un pool de 9 objets, sans ceux qui ciblent une famille d'ennemis absente de la partie.
 - Une téléportation vers le camp peut être proposée si le joueur est hors du camp et qu'il existe une urgence : joueur à 25 % de vie maximum ou moins, camp attaqué, PNJ blessé, ou boss vivant.
 
 ## Objets
@@ -296,7 +296,7 @@ Le camp de base est une structure centrale avec 1000 points de vie. Il peut êtr
 
 Le camp est considéré sous attaque si :
 
-- au moins 4 ennemis sont adjacents aux murs ;
+- au moins 5 ennemis sont adjacents aux murs, après le pas 175 ;
 - ou un boss est adjacent à un mur.
 
 Les ennemis déjà à l'intérieur du camp ne comptent pas pour la détection d'attaque extérieure.
@@ -311,6 +311,7 @@ Règles :
 
 - maximum 12 mercenaires ;
 - placement uniquement sur des cases libres ;
+- ils patrouillent autour du camp, sauf quand un ennemi est en vue ;
 - les mercenaires utilisent le niveau du joueur au moment du recrutement.
 
 ## Donjon

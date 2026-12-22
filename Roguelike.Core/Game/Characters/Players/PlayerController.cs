@@ -66,6 +66,10 @@ namespace Roguelike.Core.Game.Characters.Players
         {
             bool playerMoved;
             _friendMessage = string.Empty;
+            GameMessage = string.Empty;
+
+            // The keys of the settings can be written in any case ("Escape", "z"...)
+            bool IsKey(string control) => string.Equals(key, control, StringComparison.OrdinalIgnoreCase);
 
             var player = _level.Player;
             var grid = _level.Grid;
@@ -73,11 +77,11 @@ namespace Roguelike.Core.Game.Characters.Players
             int newX = player.X;
             int newY = player.Y;
 
-            if (key == _settings.Controls.MoveUp) newY--;
-            else if (key == _settings.Controls.MoveDown) newY++;
-            else if (key == _settings.Controls.MoveLeft) newX--;
-            else if (key == _settings.Controls.MoveRight) newX++;
-            else if (key == _settings.Controls.Exit)
+            if (IsKey(_settings.Controls.MoveUp)) newY--;
+            else if (IsKey(_settings.Controls.MoveDown)) newY++;
+            else if (IsKey(_settings.Controls.MoveLeft)) newX--;
+            else if (IsKey(_settings.Controls.MoveRight)) newX++;
+            else if (IsKey(_settings.Controls.Exit))
             {
                 IsGameEnded = true;
                 return true;

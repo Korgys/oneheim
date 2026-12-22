@@ -108,19 +108,44 @@ public sealed class MercenaryPatrolSystem : ITurnSystem
         if (CanMove(level, nx, ny)) { m.X = nx; m.Y = ny; }
     }
 
+    /// <summary>Walk around the camp, just outside its walls, and turn back when the way is blocked.</summary>
     private static void PatrolPerimeter(LevelManager level, Mercenary m)
     {
-        var dirs = new (int dx, int dy)[] { (1, 0), (0, 1), (-1, 0), (0, -1) };
-        foreach (var d in dirs)
+        var camp = level.Structures.FirstOrDefault(s => s.Name == Messages.BaseCamp);
+        if (camp == null) return;
+
+        int left = camp.X - 1, right = camp.X + camp.Width;
+        int top = camp.Y - 1, bottom = camp.Y + camp.Height;
+
+        // Inside the camp: leave through the nearest entrance
+        if (m.X > left && m.X < right && m.Y > top && m.Y < bottom)
         {
-            int nx = m.X + d.dx;
-            int ny = m.Y + d.dy;
-            if (CanMove(level, nx, ny))
-            {
-                m.X = nx; m.Y = ny;
-                break;
-            }
+            int doorX = camp.X + camp.Width / 2;
+            if (m.X != doorX) MoveTowards(level, m, doorX, m.Y);
+            else MoveTowards(level, m, m.X, m.Y - top <= bottom - m.Y ? top : bottom);
+            return;
         }
+
+        // Too far: come back
+        int nearestX = Math.Clamp(m.X, left, right), nearestY = Math.Clamp(m.Y, top, bottom);
+        if (nearestX != m.X || nearestY != m.Y)
+        {
+            MoveTowards(level, m, nearestX, nearestY);
+            return;
+        }
+
+        var (nx, ny) = m.PatrolsClockwise
+            ? m.Y == top && m.X < right ? (m.X + 1, m.Y)
+                : m.X == right && m.Y < bottom ? (m.X, m.Y + 1)
+                : m.Y == bottom && m.X > left ? (m.X - 1, m.Y)
+                : (m.X, m.Y - 1)
+            : m.Y == top && m.X > left ? (m.X - 1, m.Y)
+                : m.X == left && m.Y < bottom ? (m.X, m.Y + 1)
+                : m.Y == bottom && m.X < right ? (m.X + 1, m.Y)
+                : (m.X, m.Y - 1);
+
+        if (CanMove(level, nx, ny)) { m.X = nx; m.Y = ny; }
+        else m.PatrolsClockwise = !m.PatrolsClockwise;
     }
 
     private static bool CanMove(LevelManager level, int x, int y)
@@ -134,6 +159,7 @@ public sealed class MercenaryPatrolSystem : ITurnSystem
         if (level.Treasures.Any(t => t.X == x && t.Y == y)) return false;
         if (level.Mercenaries.Any(m => m.X == x && m.Y == y)) return false;
         if (level.Enemies.Any(e => e.X == x && e.Y == y)) return false;
+        if (level.Npcs.Any(n => n.X == x && n.Y == y)) return false;
         if (level.Player.X == x && level.Player.Y == y) return false;
 
         return true;

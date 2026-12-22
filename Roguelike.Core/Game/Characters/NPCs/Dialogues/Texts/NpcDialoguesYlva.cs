@@ -1,3 +1,4 @@
+using Roguelike.Core.Game.Collectables;
 using Roguelike.Core.Game.Levels;
 using Roguelike.Core.Properties.i18n;
 
@@ -21,14 +22,14 @@ public static partial class NpcDialogues
             LabelFactory = () => Messages.Format("UpgradeFirstItemForGold", GetCost()),
             Action = () =>
             {
-                var item = player.Inventory.FirstOrDefault(i => i.UpgradableIncrementValue > 0);
+                var item = player.Inventory.FirstOrDefault(TreasureSelector.IsUpgradable);
                 if (item == null) return Messages.Get("NoUpgradeableItem");
 
                 int cost = GetCost();
                 if (player.Gold < cost) return Messages.YouDoNotHaveEnoughGold;
 
                 player.Gold -= cost;
-                item.Value += item.UpgradableIncrementValue;
+                TreasureSelector.UpgradeItem(player, item);
                 return Messages.Format("YlvaUpgradedItem", item.Name, item.Value);
             },
             Next = mainMenu

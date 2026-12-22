@@ -7,7 +7,12 @@ namespace Roguelike.Core.Configuration;
 public class ConfigurationReader
 {
     private static GameSettings? _gameSettings = null;
-    private static readonly string _settingsFilePath = "gameSettings.json";
+    private const string SettingsFileName = "gameSettings.json";
+
+    // The current folder first, then the folder of the game (when it is launched from somewhere else)
+    private static readonly string _settingsFilePath = File.Exists(SettingsFileName)
+        ? SettingsFileName
+        : Path.Combine(AppContext.BaseDirectory, SettingsFileName);
 
     public static GameSettings LoadGameSettings()
     {

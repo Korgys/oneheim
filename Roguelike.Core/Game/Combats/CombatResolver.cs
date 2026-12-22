@@ -95,7 +95,7 @@ public sealed class CombatResolver
             return Math.Max(1, baseDamage);
         }
 
-        decimal multiplier = trollMushroom.Value / 100m;
+        decimal multiplier = 1 + trollMushroom.Value / 100m; // +{Value}% damage
         int scaledDamage = (int)Math.Ceiling(baseDamage * multiplier);
         return Math.Max(2, scaledDamage);
     }
@@ -146,7 +146,7 @@ public sealed class CombatResolver
     private int ApplyOldGiantWoodenClub(Character attacker, Character defender)
     {
         var oldGiantWoodenClub = attacker.Inventory.FirstOrDefault(i => i.Id == ItemId.OldGiantWoodenClub);
-        if (oldGiantWoodenClub == null || attacker.Strength >= defender.Armor)
+        if (oldGiantWoodenClub == null || attacker.EffectiveStrength >= defender.EffectiveArmor)
         {
             return 0;
         }

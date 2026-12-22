@@ -56,8 +56,7 @@ public sealed class StructureSiegeSystem : ITurnSystem
         else if (_wasUnderSiege)
         {
             _wasUnderSiege = false;
-            int reward = Math.Max(10, level.Player.Level * 15);
-            level.Player.Gold += reward;
+            int reward = level.Player.GainGold(Math.Max(10, level.Player.Level * 15));
             LastMessage = Messages.Format("BaseCampDefendedReward", reward);
         }
     }

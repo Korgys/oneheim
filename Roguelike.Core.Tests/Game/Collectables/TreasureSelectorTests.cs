@@ -132,10 +132,12 @@ public class TreasureSelectorTests
 
 
     [TestMethod]
-    public void EnsureItemPoolInitialization_ExcludesEnemySpecificItems()
+    [DoNotParallelize]
+    public void EnsureItemPoolInitialization_ExcludesItemsAgainstAbsentEnemies()
     {
         var forcedEnemyTypes = new[] { EnemyType.Undead, EnemyType.Wild, EnemyType.Outlaws, EnemyType.Cultist };
-        var originalEnemyTypes = LevelManager.EnemyTypes.ToList();
+        var enemyTypes = LevelManager.EnemyTypes; // kept: reading the property again when it is empty draws random types
+        var originalEnemyTypes = enemyTypes.ToList();
 
         var poolField = typeof(TreasureSelector).GetField("_selectedItemPool", BindingFlags.Static | BindingFlags.NonPublic);
         Assert.IsNotNull(poolField, "Expected TreasureSelector to expose _selectedItemPool field.");
@@ -148,10 +150,10 @@ public class TreasureSelectorTests
 
         try
         {
-            LevelManager.EnemyTypes.Clear();
-            LevelManager.EnemyTypes.AddRange(forcedEnemyTypes);
+            enemyTypes.Clear();
+            enemyTypes.AddRange(forcedEnemyTypes);
 
-            var excludedItems = forcedEnemyTypes
+            var excludedItems = Enum.GetValues<EnemyType>().Except(forcedEnemyTypes)
                 .SelectMany(ItemIdHelper.GetItemIdsSpecificByEnemyType)
                 .ToHashSet();
 
@@ -167,13 +169,13 @@ public class TreasureSelectorTests
 
                 Assert.IsTrue(currentPool.Count > 0, "Item pool should contain entries after initialization.");
                 Assert.AreEqual(0, forbidden.Count,
-                    $"Item pool should exclude enemy-specific items. Found forbidden: {string.Join(", ", forbidden)}");
+                    $"Item pool should exclude items against absent enemies. Found forbidden: {string.Join(", ", forbidden)}");
             }
         }
         finally
         {
-            LevelManager.EnemyTypes.Clear();
-            LevelManager.EnemyTypes.AddRange(originalEnemyTypes);
+            enemyTypes.Clear();
+            enemyTypes.AddRange(originalEnemyTypes);
 
             originalPoolReference.Clear();
             originalPoolReference.AddRange(originalPoolSnapshot);

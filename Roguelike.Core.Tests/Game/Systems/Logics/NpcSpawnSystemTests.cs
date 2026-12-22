@@ -5,6 +5,7 @@ using Roguelike.Core.Game.Collectables.Items;
 using Roguelike.Core.Game.Levels;
 using Roguelike.Core.Game.Systems;
 using Roguelike.Core.Game.Systems.Logics;
+using Roguelike.Core.Tests.Fakes;
 
 namespace Roguelike.Core.Tests.Game.Systems.Logics;
 
@@ -45,7 +46,7 @@ public class NpcSpawnSystemTests
         Assert.IsFalse(string.IsNullOrWhiteSpace(omana.Root.Text!()));
 
         var urd = NpcFactory.CreateNpc(NpcId.Urd, 1, 1);
-        NpcDialogues.BuildForUrd(urd, level);
+        NpcDialogues.BuildForUrd(urd, level, new GameSettings(), new FakeInventoryUI(0));
         Assert.IsNotNull(urd.Root);
         Assert.IsTrue(urd.Root.Options.Any(o => o.Action != null));
 

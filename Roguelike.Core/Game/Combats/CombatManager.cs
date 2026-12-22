@@ -50,7 +50,10 @@ public sealed class CombatManager
         if (enemy is Boss) waitTimeInTurn *= 2.5f;
 
         // Pre-combat hooks
-        ApplyPreCombatModifiers(player, enemy);   // anti-Undead / Wild / Boss
+        int enemyStrength = enemy.Strength;
+        int enemyArmor = enemy.Armor;
+        player.IsFightingBoss = enemy is Boss;    // Blade of Heroes, Champion's Shield
+        ApplyPreCombatModifiers(player, enemy);   // items against a family of enemies
         ApplyStartOfCombatBonuses(player);        // Ring of Endurance
 
         // A boss does not forgive a member of its own faction
@@ -86,12 +89,17 @@ public sealed class CombatManager
                 // Player death handling (including talisman message already set in outcome)
                 if (!playerTurn)
                 {
-                    if (outcome.DefenderSavedByTalisman)
+                    // The thorns may have killed the enemy at the same time: then the combat is simply won
+                    if (outcome.DefenderSavedByTalisman && enemy.LifePoint > 0)
                     {
                         _fightLog.Enqueue(Messages.YouSurvivedAFatalBlowWithYourTalisman);
                         TrimLog();
                         playerTeleportedToCamp = true;
                         if (!_level.TeleportPlayerToBaseCamp()) _level.TeleportPlayerOutside();
+
+                        // The enemy survives: the next combat must not weaken it twice
+                        enemy.Strength = enemyStrength;
+                        enemy.Armor = enemyArmor;
                         break;
                     }
                     else if (player.LifePoint <= 0)
@@ -122,10 +130,12 @@ public sealed class CombatManager
         }
 
         // Build report (reward if player survived)
-        int gold = 0, xp = 0;
+        int gold = 0, xp = 0, itemGold = 0, itemXp = 0;
         if (player.LifePoint > 0 && !playerTeleportedToCamp)
         {
-            gold = player.GainGold(enemy.GetGoldValue());
+            int baseGold = enemy.GetGoldValue();
+            gold = player.GainGold(baseGold);
+            itemGold = player.GainGold(GetItemBonus(player, ItemId.EnchantedPouch, baseGold));
 
             // Apply XP and let the UI show stat changes if needed
             int beforeLevel = player.Level;
@@ -134,7 +144,9 @@ public sealed class CombatManager
             int beforeArm = player.Armor;
             int beforeSpd = player.Speed;
 
-            xp = player.GainXP(enemy.GetXpValue());
+            int baseXp = enemy.GetXpValue();
+            xp = player.GainXP(baseXp);
+            itemXp = player.GainXP(GetItemBonus(player, ItemId.SealOfWisdom, baseXp));
 
             if (player.Level > beforeLevel)
             {
@@ -142,13 +154,13 @@ public sealed class CombatManager
                 TrimLog();
 
                 if (player.MaxLifePoint > beforeMax)
-                    _fightLog.Enqueue($"- MaxLifePoint: {beforeMax} -> {player.MaxLifePoint}");
+                    _fightLog.Enqueue($"- {Messages.MaxHp}: {beforeMax} -> {player.MaxLifePoint}");
                 if (player.Strength > beforeStr)
-                    _fightLog.Enqueue($"- Strength: {beforeStr} -> {player.Strength}");
+                    _fightLog.Enqueue($"- {Messages.Strength}: {beforeStr} -> {player.Strength}");
                 if (player.Armor > beforeArm)
-                    _fightLog.Enqueue($"- Armor: {beforeArm} -> {player.Armor}");
+                    _fightLog.Enqueue($"- {Messages.Armor}: {beforeArm} -> {player.Armor}");
                 if (player.Speed > beforeSpd)
-                    _fightLog.Enqueue($"- Speed: {beforeSpd} -> {player.Speed}");
+                    _fightLog.Enqueue($"- {Messages.Speed}: {beforeSpd} -> {player.Speed}");
                 TrimLog();
             }
         }
@@ -161,10 +173,13 @@ public sealed class CombatManager
             PlayerTeleportedToCamp: playerTeleportedToCamp,
             Gold: gold,
             Xp: xp,
-            Log: _fightLog.ToArray()
+            Log: _fightLog.ToArray(),
+            ItemGold: itemGold,
+            ItemXp: itemXp
         );
 
         _ui.OnCombatEnd(enemy, player, _fightLog.ToArray(), combatReport);
+        player.IsFightingBoss = false;
         _level.PlayerInCombat = false;
 
         return combatReport;
@@ -175,56 +190,29 @@ public sealed class CombatManager
     private static bool DetermineFirstTurn(int playerSpeed, int enemySpeed, Random rng)
         => playerSpeed == enemySpeed ? rng.NextDouble() >= 0.5 : playerSpeed > enemySpeed;
 
-    /// <summary>Apply player item modifiers vs enemy category (pre-combat).</summary>
-    private void ApplyPreCombatModifiers(Player player, Enemy enemy)
+    /// <returns>The bonus given by a percentage item (at least 1), or 0 when the player does not own it.</returns>
+    private static int GetItemBonus(Player player, ItemId id, int amount)
     {
-        // Undead
-        if (enemy.Category == EnemyType.Undead)
+        int percent = player.GetItemValue(id);
+        return percent <= 0 ? 0 : Math.Max(1, amount * percent / 100);
+    }
+
+    /// <summary>Weaken the enemy with the player's items made against its family (pre-combat).</summary>
+    private static void ApplyPreCombatModifiers(Player player, Enemy enemy)
+    {
+        (ItemId Strength, ItemId Armor)? items = enemy.Category switch
         {
-            var holyBible = player.Inventory.FirstOrDefault(i => i.Id == ItemId.HolyBible);
-            if (holyBible != null) enemy.Strength = (int)Math.Max(1, enemy.Strength * (1 - holyBible.Value / 100.0));
+            EnemyType.Undead => (ItemId.HolyBible, ItemId.SacredCrucifix),
+            EnemyType.Wild => (ItemId.FluteOfHunter, ItemId.EngravedFangs),
+            EnemyType.Cultist => (ItemId.ButchersThornChaplet, ItemId.SauerkrautEffigy),
+            EnemyType.Outlaws => (ItemId.NordheimWatcherLantern, ItemId.ArbalestOfTheKingsValley),
+            EnemyType.Demon => (ItemId.LightningAmulet, ItemId.HolyWater),
+            _ => null
+        };
+        if (items is not { } ids) return;
 
-            var sacredCrucifix = player.Inventory.FirstOrDefault(i => i.Id == ItemId.SacredCrucifix);
-            if (sacredCrucifix != null) enemy.Armor = (int)Math.Max(0, enemy.Armor * (1 - sacredCrucifix.Value / 100.0));
-        }
-        // Wild
-        else if (enemy.Category == EnemyType.Wild)
-        {
-            var flute = player.Inventory.FirstOrDefault(i => i.Id == ItemId.FluteOfHunter);
-            if (flute != null) enemy.Strength = (int)Math.Max(1, enemy.Strength * (1 - flute.Value / 100.0));
-
-            var fangs = player.Inventory.FirstOrDefault(i => i.Id == ItemId.EngravedFangs);
-            if (fangs != null) enemy.Armor = (int)Math.Max(0, enemy.Armor * (1 - fangs.Value / 100.0));
-        }
-        // Cultist
-        else if (enemy.Category == EnemyType.Cultist)
-        {
-            var sauerkrautEffigy = player.Inventory.FirstOrDefault(i => i.Id == ItemId.SauerkrautEffigy);
-            if (sauerkrautEffigy != null) enemy.Strength = (int)Math.Max(1, enemy.Strength * (1 - sauerkrautEffigy.Value / 100.0));
-
-            var thornChaplet = player.Inventory.FirstOrDefault(i => i.Id == ItemId.ButchersThornChaplet);
-            if (thornChaplet != null) enemy.Armor = (int)Math.Max(0, enemy.Armor * (1 - thornChaplet.Value / 100.0));
-        }
-
-        // Outlaws
-        else if (enemy.Category == EnemyType.Outlaws)
-        {
-            var watchLantern = player.Inventory.FirstOrDefault(i => i.Id == ItemId.NordheimWatcherLantern);
-            if (watchLantern != null) enemy.Strength = (int)Math.Max(1, enemy.Strength * (1 - watchLantern.Value / 100.0));
-
-            var arbalestBolt = player.Inventory.FirstOrDefault(i => i.Id == ItemId.ArbalestOfTheKingsValley);
-            if (arbalestBolt != null) enemy.Armor = (int)Math.Max(0, enemy.Armor * (1 - arbalestBolt.Value / 100.0));
-        }
-
-        // Boss
-        if (enemy is Boss)
-        {
-            var blade = player.Inventory.FirstOrDefault(i => i.Id == ItemId.BladeOfHeroes);
-            if (blade != null) player.Strength = (int)(player.Strength * (1 + blade.Value / 100.0));
-
-            var shield = player.Inventory.FirstOrDefault(i => i.Id == ItemId.ShieldOfChampion);
-            if (shield != null) player.Armor = (int)(player.Armor * (1 + shield.Value / 100.0));
-        }
+        enemy.Strength = (int)Math.Max(1, enemy.Strength * (1 - player.GetItemValue(ids.Strength) / 100.0));
+        enemy.Armor = (int)Math.Max(0, enemy.Armor * (1 - player.GetItemValue(ids.Armor) / 100.0));
     }
 
     /// <summary>Apply start-of-combat one-shots (e.g., Ring of Endurance).</summary>
@@ -312,4 +300,6 @@ public readonly record struct CombatReport(
     bool PlayerTeleportedToCamp,
     int Gold,
     int Xp,
-    IReadOnlyList<string> Log);
+    IReadOnlyList<string> Log,
+    int ItemGold = 0,  // bonus of the Enchanted Pouch
+    int ItemXp = 0);   // bonus of the Seal of Wisdom
